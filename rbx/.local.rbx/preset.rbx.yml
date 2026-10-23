@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://rsalesc.github.io/rbx/schemas/Preset.json
+
+name: default
+uri: https://github.com/rsalesc/rbx
+min_version: 0.38.2
+env: env.rbx.yml
+problem: problem
+contest: contest
+tracking:
+  problem:
+  - path: .gitignore
+  - path: documents/icpc.sty
+  - path: documents/template.rbx.tex
+  contest:
+  - path: .gitignore
+  - path: documents/icpc.sty
+  - path: documents/template.rbx.tex
+  - path: documents/contest.rbx.tex
+    symlink: true
