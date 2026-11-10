@@ -1,24 +1,8 @@
-# yaml-language-server: $schema=https://rsalesc.github.io/rbx/schemas/PresetLock.json
+# yaml-language-server: $schema=https://rsalesc.github.io/rbx-schemas/2.6/PresetLock.json
 
 name: default
 assets:
 - path: .gitignore
-  hash: aa294bae18b587e939ce222869a8c128890ceec9
-- path: documents/icpc.sty
+  hash: c4316fbcbbf5a6ab41990ffb68843a6b976c06c2
+- path: statements/icpc.sty
   hash: dd6cf2380003470a2ab7fe8a9e9a414fa6fca3a9
-  symlink_info:
-    target: ../.local.rbx/shared/icpc.sty
-    is_broken: false
-    is_outside: false
-- path: documents/template.rbx.tex
-  hash: 0a4baeb2db97c1d55723519c2fa7a1da6bbac8ec
-  symlink_info:
-    target: ../.local.rbx/shared/contest_template.rbx.tex
-    is_broken: false
-    is_outside: false
-- path: documents/contest.rbx.tex
-  hash: 51e473f22c6e47e13df1f524a95e951daf7ee7bf
-  symlink_info:
-    target: ../.local.rbx/contest/documents/contest.rbx.tex
-    is_broken: false
-    is_outside: false
