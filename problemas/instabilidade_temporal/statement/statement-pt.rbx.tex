@@ -1,0 +1,27 @@
+%- block legend
+No ano de 2147, pesquisadores desenvolveram o primeiro dispositivo capaz de abrir portais para diferentes épocas. Porém, durante o primeiro experimento, uma falha no núcleo temporal deixou a máquina completamente instável.
+
+Agora, em vez de obedecer aos comandos dos cientistas, o dispositivo emite um símbolo aleatório a cada segundo. Existem exatamente $K$ símbolos possíveis, representados pelas primeiras $K$ letras maiúsculas do alfabeto inglês, e todos possuem a mesma probabilidade de serem emitidos. Além disso, cada símbolo é gerado independentemente dos anteriores.
+
+Os pesquisadores descobriram que a máquina pode ser estabilizada caso os últimos símbolos emitidos formem uma sequência específica $S$.
+
+Assim que essa sequência aparecer pela primeira vez, a máquina será estabilizada e o experimento terminará.
+
+Como ninguém sabe quanto tempo será necessário para que isso aconteça, os cientistas pediram sua ajuda para calcular o número esperado de segundos até a estabilização da máquina.
+
+Como esse valor pode ser muito grande, imprima a resposta módulo $10^9+7$.
+%- endblock
+
+%- block input
+A primeira linha contém um inteiro $K$ ($2\leq K\leq 26$), representando a quantidade de símbolos possíveis.
+
+A segunda linha contém uma string $S$ ($1\leq |S|\leq 10^6$), composta apenas pelas primeiras $K$ letras maiúsculas do alfabeto inglês, representando a sequência necessária para estabilizar a máquina.
+%- endblock
+
+%- block output
+Imprima um único inteiro: o número esperado de segundos até a estabilização, módulo $10^9+7$.
+%- endblock
+
+%- block notes
+%No notes.
+%- endblock
