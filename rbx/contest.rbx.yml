@@ -4,31 +4,34 @@
 name: "new-contest"
 # Statement languages of the whole contest; problems follow this list.
 # Add one with `rbx lang add <lang>` (the chrome below is shared across languages).
-languages: ["en"]
+languages: ["pt"]
 titles:
-  en: "New contest"
+  pt: "IX Maratona PPCI de Programação 2026.2"
 # Task sheet (built with `rbx contest st b`).
 statements:
-  - name: "statement-{lang}"
-    language: "*"
-    file: "statements/problem-sheet.rbx.tex"
-    standaloneProblemTemplate: "statements/problem.rbx.tex"
-    contestProblemTemplate: "statements/problem-fragment.rbx.tex"
+- name: "statement-{lang}"
+  language: "*"
+  file: "statements/problem-sheet.rbx.tex"
+  standaloneProblemTemplate: "statements/problem.rbx.tex"
+  contestProblemTemplate: "statements/problem-fragment.rbx.tex"
 # Tutorials are the editorials (built with `rbx contest tut b`).
 tutorials:
-  - name: "editorial-{lang}"
-    language: "*"
-    file: "statements/editorial-sheet.rbx.tex"
-    standaloneProblemTemplate: "statements/editorial-standalone.rbx.tex"
-    contestProblemTemplate: "statements/editorial-fragment.rbx.tex"
-    params:
-      watermark: true
+- name: "editorial-{lang}"
+  language: "*"
+  file: "statements/editorial-sheet.rbx.tex"
+  standaloneProblemTemplate: "statements/editorial-standalone.rbx.tex"
+  contestProblemTemplate: "statements/editorial-fragment.rbx.tex"
+  params:
+    watermark: true
 documents:
   # Information sheet: a per-problem limits table.
-  - name: "info-{lang}"
-    language: "*"
-    file: "statements/info.jinja.tex"
-    type: "JinjaTeX"
+- name: "info-{lang}"
+  language: "*"
+  file: "statements/info.jinja.tex"
+  type: "JinjaTeX"
 vars:
-  year: 2025
-  date: "2025-06-21"
+  year: 2026
+  date: "2026-12-05"
+problems:
+- short_name: J
+  path: problems/jornada
