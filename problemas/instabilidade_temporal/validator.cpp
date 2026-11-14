@@ -15,14 +15,15 @@ int main(int argc, char *argv[]) {
   int K = inf.readInt(MIN_K, MAX_K, "K");
   inf.readEoln();
 
-  string S = inf.readString();
-  
+  string S = inf.readWord();
+  inf.readEoln();
+
   int N = S.size();
   ensuref(N >= MIN_N && N <= MAX_N, "Tamanho da string fora dos limites.");
   char maxChar = char('A' + K - 1);
   for (char c : S) {
-        ensuref(c <= maxChar, "Caractere '%c' invalido para K = %d", c, K);
-    }
+    ensuref(c <= maxChar, "Caractere '%c' invalido para K = %d", c, K);
+  }
 
   inf.readEof();
 }

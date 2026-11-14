@@ -1,3 +1,63 @@
 %- block legend
 
+\textbf{Tópicos:} probabilidade, bordas de strings e KMP.\\
+\textbf{Complexidade:} $O(N)$ em tempo e $O(N)$ em memória.
+
+Seja $S$ a string procurada, de tamanho $N$. A cada segundo, um dos $K$
+símbolos é emitido de forma independente, todos com probabilidade $1/K$.
+Queremos o número esperado de símbolos até a primeira ocorrência de $S$,
+módulo $10^9+7$.
+
+\section*{Bordas e a fórmula}
+
+Uma \emph{borda} é um prefixo que também é sufixo. Neste problema,
+incluímos a string inteira. Por exemplo, as bordas não vazias de
+\texttt{ABABA} têm comprimentos $1$, $3$ e $5$.
+
+Se $B(S)$ é o conjunto dos comprimentos das bordas não vazias de $S$,
+a resposta é
+\[
+  \boxed{E(S)=\sum_{b\in B(S)} K^b}.
+\]
+
+Para justificar a fórmula, imagine que, antes de cada emissão, entra um
+apostador com uma moeda. Ele aposta todo o seu dinheiro que os próximos
+caracteres serão $S[0],S[1],\ldots$. Se acertar um caractere, recebe $K$
+vezes o que apostou; se errar, fica sem nada.
+
+Uma aposta com $x$ moedas é justa, pois seu valor esperado após a rodada é
+\[
+  \frac{1}{K}(Kx)+\frac{K-1}{K}\cdot 0=x.
+\]
+Logo, quando o processo termina, o dinheiro esperado total dos apostadores
+é igual ao número esperado de apostadores que entraram, isto é, ao
+tempo esperado de parada.
+
+Quando $S$ aparece pela primeira vez, um apostador iniciado $b$ posiççes
+antes do fim ainda tem dinheiro exatamente quando os $b$ caracteres que ele
+viu (um sufixo de $S$) são iguais aos primeiros $b$ caracteres de $S$.
+Portanto, isso ocorre exatamente para uma borda de comprimento $b$; nesse
+caso ele possui $K^b$ moedas. Assim, o dinheiro total no fim é
+$\sum_{b\in B(S)}K^b$, provando a fórmula.
+
+\section*{Encontrando as bordas com KMP}
+
+Seja $\pi[i]$ o comprimento da maior borda \emph{própria} de
+$S[0\ldots i]$, isto é, a função de prefixo do KMP. A maior borda
+própria de toda a string tem comprimento $\pi[N-1]$. Depois de encontrá-la,
+a próxima borda é a maior borda própria desse prefixo, e assim por diante:
+\[
+  N \longrightarrow \pi[N-1] \longrightarrow \pi[\pi[N-1]-1]
+  \longrightarrow \cdots \longrightarrow 0.
+\]
+Começamos em $N$ para incluir a própria string. Cada valor positivo
+visitado é uma borda e contribui com $K^b$. As potências de $K$ são
+calculadas módulo $10^9+7$.
+
+O cálculo de $\pi$ e das potências custa $O(N)$. A cadeia de bordas
+também tem no máximo $N$ elementos. Logo, o algoritmo inteiro usa
+$O(N)$ tempo e $O(N)$ memória.
+
+Referência para o KMP:\ \url{https://cp-algorithms.com/string/prefix-function.html}.
+
 %- endblock
