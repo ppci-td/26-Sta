@@ -12,10 +12,17 @@ int main(int argc, char *argv[]) {
   int MIN_K = getVar<int>("K.min");
   int MAX_K = getVar<int>("K.max");
 
-  inf.readInt(MIN_K, MAX_K, "K");
+  int K = inf.readInt(MIN_K, MAX_K, "K");
   inf.readEoln();
-  std::string S = inf.readString();
+
+  string S = inf.readString();
+  
   int N = S.size();
   ensuref(N >= MIN_N && N <= MAX_N, "Tamanho da string fora dos limites.");
+  char maxChar = char('A' + K - 1);
+  for (char c : S) {
+        ensuref(c <= maxChar, "Caractere '%c' invalido para K = %d", c, K);
+    }
+
   inf.readEof();
 }

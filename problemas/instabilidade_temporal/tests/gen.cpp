@@ -1,6 +1,5 @@
 #include "testlib.h"
 #include "tgen.h"
-#include "rbx.h"
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -19,20 +18,13 @@ string random_string(int N, int K) {
 }
 
 int main(int argc, char *argv[]) {
+    registerGen(argc, argv, 1);
     tgen::register_gen(argc, argv);
 
-    int MIN_N = getVar<int>("N.min");
-    int MAX_N = getVar<int>("N.max");
-    int MIN_K = getVar<int>("K.min");
-    int MAX_K = getVar<int>("K.max");
-
-    int N = tgen::opt<int>(1);
-    int K = tgen::opt<int>(2);
-    string mode = tgen::opt<string>(3);
-    int P = tgen::opt<int>(4);
-
-    assert(MIN_N <= N && N <= MAX_N);
-    assert(MIN_K <= K && K <= MAX_K);
+    int N = tgen::opt<int>(0);
+    int K = tgen::opt<int>(1);
+    string mode = tgen::opt<string>(2);
+    int P = tgen::opt<int>(3);
 
     string s;
 

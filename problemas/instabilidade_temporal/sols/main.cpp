@@ -25,7 +25,7 @@ int main() {
         }
 
         if (S[i] == S[j]) {
-            ++j;
+            j++;
         }
 
         pi[i] = j;

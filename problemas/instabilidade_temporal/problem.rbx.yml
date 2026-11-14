@@ -7,10 +7,15 @@ titles:
   pt: Instabilidade Temporal
 checker: {path: wcmp.cpp}   # Download others from testlib with `rbx download checker`
 validator: {path: validator.cpp}
+generators:
+  - name: gen
+    path: tests/gen.cpp
 testcases:
 - name: samples
   testcaseGlob: statement/samples/*.in     # Pattern for the sample inputs.
-- name: testplan
+- name: manual
+  testcaseGlob: "tests/manual/*.in"
+- name: generated
   generatorScript:
     path: tests/testplan.txt     # Static generator script (testplan).
 solutions:
