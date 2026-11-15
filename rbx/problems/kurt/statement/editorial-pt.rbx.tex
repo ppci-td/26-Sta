@@ -1,4 +1,35 @@
 %- block legend
-We read the two integers $A$ and $B$ and output their sum $A + B$. The intended
-solution is a direct $O(1)$ computation.
+Primeiramente, note que $MDC(a_1, a_2, ..., a_k) \neq 1$ se e somente se existe
+um \textit{primo} $p$ que divide $a_1$, $a_2$, ..., $a_k$. Assim, o
+problema passa a ser encontrar o maior caminho na árvore tal que existe um mesmo primo $p$ presente na fatoração de todos os valores $a_i$ no caminho.
+
+Para cada vértice $i$, pré-compute a \textit{lista de primos distintos} $P_i$
+que aparecem na fatoração de $a_i$. Como exemplo, se $a_i = 20 = 2^2 \times 5$,
+então $P_i = \{2,5\}$.
+
+Para tal, execute o Crivo de Eratóstenes (em $O(A \lg \lg
+A)$ sendo $A = max(a_i)$) computando o menor fator primo (\textit{Smallest Prime
+Factor} (SPF)) de cada inteiro até $A$. Então, para cada vértice $i$, fatore
+$a_i$ em $O(\lg a_i)$ usando os valores dos SPFs obtidos pelo Crivo, ignorando
+os expoentes.
+
+Veja sobre o Crivo de Eratóstenes em \url{https://cp-algorithms.com/algebra/sieve-of-eratosthenes.html} e sobre SPF em \url{https://codeforces.com/blog/entry/140773}.
+
+Seja $C=(C_1,...,C_k)$ o caminho procurado. Ao enraizar a árvore em algum vértice, note que o caminho pode ser decomposto em $C'=(C_1,...,C_l)$ e $C'' = (C_l,...,C_k)$,
+onde $C_l$ é o Ancestral Comum mais Profundo (\textit{Lowest Common Ancestral} (LCA)) de $C_1$ e $C_k$ (mesmo quando $LCA(C_1,C_k) = C_k$):
+
+\begin{center}
+    \includegraphics[scale=0.8]{editorial.pdf}
+\end{center}
+
+Vamos usar Programação Dinâmica: para cada vértice $i$ e cada $p \in P_i$, defina $DP[i,p]$ como o tamanho do maior caminho do vértice $i$ a um descendente, em que $p$ aparece em todas as listas de primos distintos no caminho. Este valor é dado por
+
+$DP[i,p] = 1 + max\{ DP[j,p]$ $|$ $j$ é filho de $i$ e $p \in P_j\}$
+
+Seja $P = max\{ |P_i| \}$. A programação dinâmica tem custo total $O(NP^2)$ ou $O(NP\lg P)$ dependendo da implementação de $p \in P_j$. Entretanto, com os limites dados no problema, tem-se que $P \leq 6$. Portanto, o custo não é muito maior que $O(N)$.
+
+Para cada vértice $l$ e cada $p \in P_l$, compute agora o tamanho do maior caminho possível em que $l$ é o LCA (como apresentado acima) e que $p$ aparece em todas as listas de primos distintos no caminho. Este valor é dado por $1+M_1+M_2$, sendo $M_1$ e $M_2$ o maior e o segundo maior valor de $\{DP[j,p]$ $|$ $j$ é filho de $l$ e $p \in P_j\}$. A resposta final é o maior dentre todos esses valores computados.
+
+Complexidade total: $O( A\lg\lg A + N\lg A + NP\lg P) \approx O(A\lg\lg A + N\lg A + N)$.
+
 %- endblock
