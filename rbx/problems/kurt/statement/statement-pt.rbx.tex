@@ -1,0 +1,33 @@
+%- block legend
+\vspace{-0.3cm}
+Kurt, o Caixeiro Viajante no Tempo, foi parar no ano 67
+A.C., em um pequeno vilarejo em algum lugar do mundo. O vilarejo tem $N$ casas (numeradas de 1 a $N$)
+e $N-1$ calçadas. Cada calçada liga um par de casas, e é possível ir de cada
+casa a qualquer outra usando as calçadas. Além disso, cada casa $i$ tem um
+\textit{número da sorte} $a_i$ pintada na sua fachada (o povoado era bastante
+supersticioso).
+
+Um \textit{caminho} é uma sequência de casas distintas $(C_1,...,C_k)$ tal que há uma
+calçada ligando $C_i$ e $C_{i+1}$ para todo $1 \leq i < k$. Pela lenda local,
+um caminho \textit{dá azar} se o Máximo Divisor Comum (MDC) dos números da sorte de todas
+as casas no caminho é igual 1. Ajude Kurt a encontrar um caminho que tem o
+\textit{maior} número possível de casas e que \textit{não} dá azar.
+%- endblock
+
+%- block input
+\vspace{-0.3cm}
+A primeira linha contém $N$ ($\VAR{vars.N.min} \leq N \leq \VAR{vars.N.max |
+        sci}$), o número de casas.
+A próxima linha contém $N$ inteiros $a_1$, $a_2$, ..., $a_N$ ($\VAR{vars.A.min}
+        \leq a_i \leq \VAR{vars.A.max | sci}$), o número da sorte de cada
+casa.\\
+As próximas $N-1$ linhas descrevem as calçadas. Cada calçada é descrita por dois
+inteiros $A$ e $B$ $(1 \leq A, B \leq N, A \neq B)$, indicando uma calçada entre
+as casas $A$ e $B$. É garantido que é possível caminhar de cada casa a qualquer outra usando as
+calçadas dadas.
+%- endblock
+
+%- block output
+\vspace{-0.3cm}
+Imprima uma linha com o número de casas do maior caminho que não dê azar.
+%- endblock

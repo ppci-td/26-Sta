@@ -1,9 +1,9 @@
 # yaml-language-server: $schema=https://rsalesc.github.io/rbx-schemas/2.6/Package.json
-name: jornada
+name: kurt
 timeLimit: 1500 # ms
 memoryLimit: 256 # MiB
 titles:
-  pt: Jornada Temporal?
+  pt: Kurt, o Caixeiro Viajante
 checker: {path: wcmp.cpp}   # Download others from testlib with `rbx download checker`
 validator: {path: validator.cpp}
 testcases:

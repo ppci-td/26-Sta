@@ -35,5 +35,5 @@ vars:
 problems:
 - short_name: I
   path: problems/instabilidade_temporal
-- short_name: J
-  path: problems/jornada
+- short_name: K
+  path: problems/kurt
