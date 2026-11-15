@@ -1,3 +1,35 @@
 # Each line calls a generator to produce tests; uncomment to use.
-# tests/gen 1000000000
-# tests/gen 100
+tests/gens/genpior 20 sdr8ogy72
+tests/gens/genpior 50 92853ygjkf
+tests/gens/genpior 100 lkdirug8
+tests/gens/genpior 1000 23p96mtu
+tests/gens/genpior 10000 kjdfhbg9238
+tests/gens/genpior 100000 opwe42134
+tests/gens/genpior 500000 weogh8
+tests/gens/genpior 20 sdr8ogy7223
+tests/gens/genpior 50 92853ygjkfgr
+tests/gens/genpior 100 lkdirug84li5h
+tests/gens/genpior 1000 23p96mtul4ihy
+tests/gens/genpior 10000 kjdfhbg92384iu5h
+tests/gens/genpior 100000 opwe42134534u
+tests/gens/genpior 500000 weogh8123
+tests/gens/genesticapior 20 sdr8ogy72srefg
+tests/gens/genesticapior 50 92853ygjkfsdfg
+tests/gens/genesticapior 100 lkdirug8sdfg
+tests/gens/genesticapior 1000 23p96mtusgdf
+tests/gens/genesticapior 10000 kjdfhbg9238sdf
+tests/gens/genesticapior 99999 opwe42134asd
+tests/gens/genesticapior 499962 weogh8asd
+tests/gens/genesticapior 20 sdr8og2srefg
+tests/gens/genesticapior 50 92853ysdfg
+tests/gens/genesticapior 100 lkdir8sdfg
+tests/gens/genesticapior 1000 23p9sgdf
+tests/gens/genesticapior 10000 kjd238sdf
+tests/gens/genesticapior 99931 op34asd
+tests/gens/genesticapior 499967 we8asd
+tests/gens/genestrelapior 500000 ih5g490845
+tests/gens/genestrelapior2 499831 09uhert
+tests/gens/gencams whatever
+tests/gens/gencams2 whatever
+tests/gens/gencams3 whatever
+tests/gens/gencams4 whatever

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://rsalesc.github.io/rbx-schemas/2.6/Package.json
 name: jornada
-timeLimit: 1000 # ms
+timeLimit: 1500 # ms
 memoryLimit: 256 # MiB
 titles:
   pt: Jornada Temporal?
@@ -9,6 +9,8 @@ validator: {path: validator.cpp}
 testcases:
 - name: samples
   testcaseGlob: statement/samples/*.in     # Pattern for the sample inputs.
+- name: handmade
+  testcaseGlob: tests/handmade/*.in     # Pattern for handmade
 - name: testplan
   generatorScript:
     path: tests/testplan.txt     # Static generator script (testplan).
@@ -44,7 +46,7 @@ vars:
   # Constraints of the problem.
   N:
     min: 1
-    max: 1000000
+    max: 500000
   A:
     min: 1
-    max: 1000000
+    max: 500000

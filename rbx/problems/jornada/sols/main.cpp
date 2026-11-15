@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 #define pb push_back
 #define all(x) (x).begin(),(x).end()
-#define NN 1000010
+#define NN 500050
 
 using namespace std;
 
@@ -14,11 +14,18 @@ int culpa[NN];
 int pai[NN];
 int PD[NN][7];
 
-void dfs(int u, int paiu) {
-    pai[u] = paiu;
-    for (auto w : adj[u])
-        if (w != paiu)
-            dfs(w,u);
+void bfs(int ini) {
+    queue<int> Q;
+    Q.push(ini);
+    memset(pai,0xff,sizeof(pai));
+    pai[ini] = ini;
+    while (!Q.empty()) {
+        int u = Q.front(); Q.pop();
+        for (auto w : adj[u]) if (w != pai[u]) {
+            Q.push(w);
+            pai[w] = u;
+        }
+    }
 }
 
 int calcdist(int u, int posp) {
@@ -67,11 +74,11 @@ int main() {
         mprimos[i].clear();
     }
     for (int i=0;i<n-1;i++) {
-        int a, b;
-        cin >> a >> b;
-        a--; b--;
-        adj[a].pb(b);
-        adj[b].pb(a);
+        int aa, bb;
+        cin >> aa >> bb;
+        aa--; bb--;
+        adj[aa].pb(bb);
+        adj[bb].pb(aa);
     }
 
     for (int i=0;i<n;i++) {
@@ -86,11 +93,11 @@ int main() {
             while (num%c == 0)
                 num /= c;
         }
-        assert(mprimos[i].size() <= 7);
+        assert(mprimos[i].size() <= 6);
         sort(all(mprimos[i]));
     }
 
-    dfs(0,0); // pra enraizar
+    bfs(0); // pra enraizar
 
     memset(PD,0xff,sizeof(PD));
     int resp = 1;

@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 #define pb push_back
 #define all(x) (x).begin(),(x).end()
-#define NN 1000010
+#define NN 500050
 
 using namespace std;
 
@@ -10,7 +10,7 @@ using namespace std;
 int a[NN], n;
 vector<int> adj[NN];
 
-int mdc(int a, int b) { return b==0 ? a : mdc(b,a%b); }
+int mdc(int aa, int bb) { return bb==0 ? aa : mdc(bb,aa%bb); }
 
 int dfs(int u, int paiu, int atu) {
     int maior = 1;
@@ -25,19 +25,18 @@ int dfs(int u, int paiu, int atu) {
 }
 
 int main() {
-    ios::sync_with_stdio(false);cin.tie(nullptr); // gotta go fast!
 
-    cin >> n;
+    scanf("%d",&n);
     for (int i=0;i<n;i++) {
-        cin >> a[i];
+        scanf("%d",a+i);
         adj[i].clear();
     }
     for (int i=0;i<n-1;i++) {
-        int a, b;
-        cin >> a >> b;
-        a--; b--;
-        adj[a].pb(b);
-        adj[b].pb(a);
+        int aa, bb;
+        scanf("%d %d", &aa, &bb);
+        aa--; bb--;
+        adj[aa].pb(bb);
+        adj[bb].pb(aa);
     }
 
     int maior = 1;
@@ -47,7 +46,7 @@ int main() {
         if (tt > maior)
             maior = tt;
     }
-    cout << maior << endl;
+    printf("%d\n",maior);
 
     return 0;
 }
