@@ -1,0 +1,27 @@
+%- block legend
+Durante um experimento de viagem no tempo, um grupo de cientistas descobriu que cada acontecimento histórico pode ser preservado ou apagado de uma linha do tempo.
+
+Os acontecimentos são representados por uma string $S$, em que cada caractere representa um tipo de evento.
+
+Uma linha do tempo alternativa pode ser criada removendo zero ou mais acontecimentos da sequência original, desde que a ordem relativa dos acontecimentos restantes seja mantida.
+
+Entretanto, duas escolhas diferentes de acontecimentos podem produzir exatamente a mesma sequência histórica. Nesse caso, elas representam a mesma linha do tempo e devem ser contadas apenas uma vez.
+
+Sua tarefa é determinar quantas linhas do tempo alternativas distintas e não vazias podem ser criadas.
+
+Como a resposta pode ser muito grande, imprima o resultado módulo $10^9+7$.
+%- endblock
+
+%- block input
+A primeira linha contém um inteiro $N$ ($1\leq N\leq10^6$).
+
+A segunda linha contém uma string $S$ de tamanho $N$, composta apenas por letras maiúsculas de $A$ a $Z$.
+%- endblock
+
+%- block output
+Imprima um inteiro representando o número de subsequências distintas e não vazias de $S$, módulo $10^9+7$.
+%- endblock
+
+%- block notes
+No exemplo 1, as seis sequências históricas possíveis são $A$, $B$, $AA$, $AB$, $BA$ e $ABA$.
+%- endblock
