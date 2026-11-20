@@ -1,4 +1,41 @@
 %- block legend
-We read the two integers $A$ and $B$ and output their sum $A + B$. The intended
-solution is a direct $O(1)$ computation.
+Recebemos uma string \(S\) de comprimento \(N\) e queremos contar quantas subsequências distintas e não vazias podemos formar removendo caracteres sem alterar a ordem dos restantes.
+
+Se todos os caracteres fossem diferentes, cada caractere poderia ser escolhido ou ignorado, produzindo \(2^N-1\) subsequências não vazias.
+
+Entretanto, caracteres repetidos podem produzir a mesma subsequência de maneiras diferentes. Precisamos evitar essas duplicações.
+
+Definimos \(dp[i]\) como a quantidade de subsequências distintas dos primeiros \(i\) caracteres, incluindo a subsequência vazia.
+
+Inicialmente:
+\[
+dp[0]=1
+\]
+
+Ao processar o caractere \(S[i-1]\), podemos manter cada subsequência anterior ou acrescentar esse caractere ao final dela. Assim, inicialmente:
+\[
+dp[i]=2dp[i-1]
+\]
+
+Porém, se esse caractere apareceu anteriormente na posição \(j\), considerando posições iniciadas em 1, algumas subsequências serão contadas duas vezes.
+
+As duplicatas correspondem exatamente às subsequências que podiam ser formadas antes da ocorrência anterior, ou seja, \(dp[j-1]\).
+
+Portanto:
+\[
+\boxed{dp[i]=2dp[i-1]-dp[j-1]}
+\]
+
+Se o caractere ainda não apareceu, apenas dobramos a quantidade anterior.
+
+A resposta é:
+\[
+\boxed{(dp[N]-1)\bmod M}
+\]
+
+em que \(M=10^9+7\). Subtraímos 1 para desconsiderar a subsequência vazia.
+
+Mantendo a última ocorrência de cada caractere e aplicando o módulo, conseguimos processar toda a string em tempo linear.
+
+Complexidade: \(O(N)\) em tempo e \(O(N)\) em memória na implementação com vetor de DP.
 %- endblock
