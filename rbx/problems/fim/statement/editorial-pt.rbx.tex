@@ -1,0 +1,32 @@
+%- block legend
+Este problema é uma adaptação do clássico \textit{problema da mochila},
+resolvido pela técnica de Programação Dinâmica.
+Leia sobre a técnica em \url{https://cp-algorithms.com/dynamic_programming/intro-to-dp.html}.
+
+Note que sempre vale a pena tocar a Ocarina em algum momento, pois isso dá 72
+horas a mais para Link completar missões ainda não completadas. Além disso, é ótimo tocar a Ocarina no
+último instante possível, aumentando o tempo disponível para completar missões
+antes dela ser tocada.
+
+Assim, o tempo pode ser dividido
+em dois ``ciclos'': o primeiro ciclo consiste nas 72 horas antes da Ocarina ser
+tocada, enquanto o segundo ciclo consiste nas 72 horas após a Ocarina ser
+tocada.
+
+Seja $dp[i][C_1][C_2]$ o número máximo de itens distintos obtidos considerando:
+as $i$ primeiras missões dadas na entrada; que o primeiro ciclo tem $C_1$ horas
+disponíveis; e que o segundo ciclo tem $C_2$ horas disponíveis.
+
+A recorrência é dada por:
+
+$dp[i][C_1][C_2] = max \begin{cases}
+dp[i-1][C_1][C_2] \text{ (a missão $i$ não é completada)} \\
+1 + dp[i-1][C_1-T_i][C_2] \text{ se $T_i \leq C_1$ (a missão $i$ é completada no primeiro ciclo)}\\
+1 + dp[i-1][C_1][C_2-T_i] \text{ se $T_i \leq C_2$ (a missão $i$ é completada no segundo ciclo)}\\
+\end{cases}$
+
+A resposta final é dada por $dp[N][72][72]$.
+
+Complexidade Total: $O(NT^2)$, onde $T=72$.
+
+%- endblock

@@ -1,7 +1,7 @@
 ---
 # yaml-language-server: $schema=https://rsalesc.github.io/rbx-schemas/2.6/Contest.json
 # Add problems by running `rbx contest add`
-name: "new-contest"
+name: "ix-ppci-std"
 # Statement languages of the whole contest; problems follow this list.
 # Add one with `rbx lang add <lang>` (the chrome below is shared across languages).
 languages: ["pt"]
@@ -35,6 +35,8 @@ vars:
 problems:
 - short_name: A
   path: problems/arquipelagos
+- short_name: F
+  path: problems/fim
 - short_name: H
   path: problems/historias_alternativas
 - short_name: I

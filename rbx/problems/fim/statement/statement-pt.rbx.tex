@@ -1,0 +1,38 @@
+%- block legend
+O fim do mundo está próximo! A lua está caindo sobre a Terra, e irá devastar
+toda a humanidade!! Mas não tema!!! Nosso grande \textit{herói do tempo}, Link,
+irá nos salvar!!!!
+
+Existem $N$ missões e $N$ itens especiais, ambas numeradas de 1 a $N$. A missão
+$i$ ($1 \leq i \leq N$) leva $T_i$ horas para
+ser completada e, ao ser completada, Link recebe o item especial $i$ como
+recompensa. Cada recompensa é um item especial único por missão (como um
+arco-e-flechas, uma caixa de bombas, um escudo ou uma máscara misteriosa). Para
+salvar o mundo, Link precisa obter a maior quantidade possível de itens
+especiais distintos.
+
+A lua se chocará com a Terra daqui a 72 horas (três dias).
+Durante sua jornada, Link poderá, \textbf{no máximo uma vez}, tocar a
+\textit{Canção do Tempo} na Ocarina que ganhou da princesa Zelda. Isto o faz voltar no tempo
+para agora (quando faltam 72 horas para o fim), sem perder os itens que já tinha
+conquistado. Tocar a Ocarina é instantâneo e não consome tempo algum. Entretanto, se tocar a Ocarina durante uma missão ainda não
+concluída, seu progresso na missão é perdido, e ela deverá ser recomeçada do
+início após a viagem no tempo.
+
+Determine o número máximo de itens especiais distintos que
+nosso herói consegue obter.
+
+%- endblock
+
+%- block input
+A primeira linha contém $N$ ($\VAR{vars.N.min} \leq N \leq \VAR{vars.N.max}$), o
+número de missões.
+A próxima linha contém $N$ inteiros $T_1$, $T_2$, ..., $T_N$
+($\VAR{vars.T.min} \leq T_i \leq \VAR{vars.T.max}$), o tempo necessário, em
+    horas, para completar cada missão.
+%- endblock
+
+%- block output
+Imprima uma linha contendo o número máximo de itens especiais distintos que Link consegue
+obter.
+%- endblock

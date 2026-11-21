@@ -1,0 +1,6 @@
+# Each line calls a generator to produce tests; uncomment to use.
+tests/gen 30
+tests/gen 100
+tests/gen 1000
+tests/gen 1548
+tests/gen 2000
