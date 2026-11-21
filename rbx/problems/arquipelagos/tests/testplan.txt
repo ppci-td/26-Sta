@@ -1,0 +1,31 @@
+# Casos pequenos
+gen 2 2 1 random 001
+gen 2 2 1 random 002
+gen 2 2 4 bridge 003
+gen 3 3 9 checker 004
+gen 5 5 20 random 005
+gen 10 10 100 snake 006
+
+# Casos medios
+gen 50 50 2000 random 101
+gen 100 100 10000 block 102
+gen 200 200 30000 checker 103
+gen 200 200 30000 snake 104
+
+# Casos grandes
+gen 1000 1000 200000 random 201
+gen 1000 1000 200000 checker 202
+gen 1000 1000 200000 block 203
+gen 1000 1000 200000 snake 204
+gen 1000 1000 200000 bridge 205
+gen 1000 1000 200000 random 206
+gen 1000 1000 200000 random 207
+gen 1000 1000 200000 random 208
+gen 1000 1000 200000 random 209
+gen 1000 1000 200000 random 210
+gen 1000 1000 200000 random 211
+gen 1000 1000 200000 random 212
+
+# Grades degeneradas
+gen 1 1000 1000 random 301
+gen 1000 1 1000 snake 302

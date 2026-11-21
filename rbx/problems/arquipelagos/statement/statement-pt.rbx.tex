@@ -1,0 +1,23 @@
+%- block legend
+Durante uma viagem ao passado remoto da Terra, um pesquisador encontrou o planeta coberto por um imenso oceano.
+
+Para estudar como os continentes surgiram, ele construiu uma simulação representada por uma grade de \(N\) linhas e \(M\) colunas. Inicialmente, todas as células estão cobertas por água.
+
+Ao longo de \(Q\) eventos geológicos, determinadas células passam a ser terra. Uma célula que se torna terra permanece assim até o fim da simulação.
+
+Duas células de terra pertencem à mesma ilha se é possível caminhar entre elas utilizando apenas movimentos para cima, baixo, esquerda ou direita, passando somente por células de terra.
+
+Após cada evento, o pesquisador deseja saber quantas ilhas existem no mapa.
+%- endblock
+
+%- block input
+A primeira linha contém três inteiros \(N,M,Q\) (\(\VAR{vars.N.min} \leq N,M\leq \VAR{vars.N.max | sci}\), \(\VAR{vars.Q.min} \leq Q\leq \VAR{vars.Q.max | sci}\), \(Q\leq NM\)).
+
+Cada uma das próximas \(Q\) linhas contém dois inteiros \(r,c\), indicando que a célula da linha \(r\) e coluna \(c\) passa a ser terra.
+
+As posições são indexadas a partir de 1, e cada célula aparece no máximo uma vez nos eventos.
+%- endblock
+
+%- block output
+Imprima \(Q\) linhas. A \(i\)-ésima deve conter o número de ilhas existentes após o \(i\)-ésimo evento.
+%- endblock
