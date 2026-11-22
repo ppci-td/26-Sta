@@ -1,0 +1,47 @@
+# Each line calls a generator to produce tests; uncomment to use.
+# Uso do gerador: veja o comentário no topo de tests/gen.cpp.
+
+# Aleatórios pequenos (a força bruta tle-dp-anos ainda passa)
+tests/gen --type=rand --hmin=0 --hmax=100 --xmin=1 --xmax=20 p1
+tests/gen --type=rand --hmin=0 --hmax=100 --xmin=1 --xmax=20 p2
+tests/gen --type=rand --hmin=100 --hmax=1000 --xmin=1 --xmax=100 p3
+tests/gen --type=rand --hmin=1000 --hmax=100000 --xmin=1 --xmax=1000 p4
+tests/gen --type=rand --hmin=100000 --hmax=1000000 --xmin=100 --xmax=5000 p5
+tests/gen --type=mdc --g=3 --hmin=0 --hmax=1000 --xmin=1 --xmax=60 p6
+tests/gen --type=primos --hmin=1000 --hmax=100000 --xmax=2000 p7
+
+# Médios: resposta passa de 2^31 (pega wa-int) e mata a força bruta
+tests/gen --type=rand --hmin=10000000000 --hmax=1000000000000 --xmin=1 --xmax=100000 m1
+tests/gen --type=rand --hmin=10000000000 --hmax=1000000000000 --xmin=1 --xmax=100000 m2
+tests/gen --type=rand --hmin=1000000000000 --hmax=1000000000000000 --xmin=1000 --xmax=100000 m3
+
+# H = 10^18 com botões aleatórios
+tests/gen --type=rand --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 g1
+tests/gen --type=rand --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=50000 --xmax=100000 g2
+tests/gen --type=rand --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=90000 --xmax=100000 g3
+tests/gen --type=rand --hmin=900000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 g4
+
+# Botões grandes e próximos: grafo com ~10^5 vértices (pior caso do Dijkstra)
+tests/gen --type=perto --hmin=1000000000000000000 --hmax=1000000000000000000 --xmax=100000 t1
+tests/gen --type=perto --hmin=1000000000000000000 --hmax=1000000000000000000 --xmax=100000 t2
+tests/gen --type=perto --hmin=1000000 --hmax=10000000 --xmax=100000 t3
+
+# mdc > 1: restos inalcançáveis (com H = 10^18 pega wa-inf)
+tests/gen --type=mdc --g=2 --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 d1
+tests/gen --type=mdc --g=7 --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 d2
+tests/gen --type=mdc --g=1000 --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 d3
+tests/gen --type=mdc --g=12345 --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 d4
+tests/gen --type=mdc --g=5 --hmin=1000000000 --hmax=1000000000000 --xmin=1 --xmax=100000 d5
+
+# Nenhum par de botões com mdc 1, mas o trio tem mdc 1
+tests/gen --type=primos --hmin=1000000000000000000 --hmax=1000000000000000000 --xmax=100000 q1
+tests/gen --type=primos --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=20000 --xmax=100000 q2
+tests/gen --type=primos --hmin=100000000 --hmax=10000000000 --xmax=100000 q3
+
+# Botões iguais
+tests/gen --type=iguais --hmin=1000000000000000000 --hmax=1000000000000000000 --xmin=1 --xmax=100000 e1
+tests/gen --type=iguais --hmin=0 --hmax=1000 --xmin=1 --xmax=100 e2
+
+# H menor que algum ou todos os botões
+tests/gen --type=rand --hmin=0 --hmax=50000 --xmin=50001 --xmax=100000 h1
+tests/gen --type=rand --hmin=50000 --hmax=150000 --xmin=40000 --xmax=100000 h2

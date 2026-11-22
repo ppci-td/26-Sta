@@ -1,0 +1,38 @@
+%- block legend
+Primeiramente, note que os anos que podem ser visitados são exatamente os
+números da forma $Ax + By + Cz$ (com $x, y, z \geq 0$) que não passam de $H$.
+
+Suponha, sem perda de generalidade, que $A \leq B$ e $A \leq C$, e separe os
+anos em $A$ \textit{colunas}, de acordo com o resto da divisão por $A$. No
+primeiro exemplo ($A = 4$, $B = 7$ e $C = 9$), os anos visitáveis estão
+marcados com $\checkmark$, e o primeiro de cada coluna está em negrito:
+
+\begin{center}
+\begin{tabular}{cccc}
+resto $0$ & resto $1$ & resto $2$ & resto $3$ \\
+\hline
+$\mathbf{0}\,\checkmark$ & \textcolor{gray}{$1$} & \textcolor{gray}{$2$} & \textcolor{gray}{$3$} \\
+$4\,\checkmark$ & \textcolor{gray}{$5$} & \textcolor{gray}{$6$} & $\mathbf{7}\,\checkmark$ \\
+$8\,\checkmark$ & $\mathbf{9}\,\checkmark$ & \textcolor{gray}{$10$} & $11\,\checkmark$ \\
+$12\,\checkmark$ & $13\,\checkmark$ & $\mathbf{14}\,\checkmark$ & $15\,\checkmark$ \\
+\end{tabular}
+\end{center}
+
+Em cada coluna, todos os anos abaixo do primeiro $\checkmark$ também podem ser
+visitados, pois descer uma linha é apertar o botão de $A$ anos mais uma vez.
+Assim, sendo $d_r$ o primeiro ano visitável da coluna $r$, a resposta é
+
+$\displaystyle\sum_{r \,:\, d_r \leq H} \left( \left\lfloor \frac{H - d_r}{A} \right\rfloor + 1 \right)$
+
+Para calcular os valores $d_r$, monte um grafo com um vértice por coluna, em
+que cada vértice $r$ tem uma aresta para $(r + B) \bmod A$ com peso $B$ e outra
+para $(r + C) \bmod A$ com peso $C$. Então $d_r$ é a distância mínima do
+vértice $0$ ao vértice $r$, calculada com o algoritmo de Dijkstra; colunas
+inalcançáveis não contribuem para a resposta. O botão de $A$ anos não entra no
+grafo, pois não muda a coluna: ele aparece apenas na fórmula acima.
+
+Veja sobre o algoritmo de Dijkstra em
+\url{https://cp-algorithms.com/graph/dijkstra.html}.
+
+Complexidade total: $O(A \lg A)$.
+%- endblock

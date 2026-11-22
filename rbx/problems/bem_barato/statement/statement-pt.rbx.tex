@@ -1,0 +1,39 @@
+%- block legend
+\vspace{-0.3cm}
+Depois de anos dominando a viagem no tempo, a \textit{PPCI Corp.} finalmente
+inaugurou a \textit{Bem Barato PPCI Tur}, a primeira agência que tenta baratear
+as caríssimas viagens no tempo. Fiel ao seu slogan, \textit{``pra trás, nem pra
+pegar impulso''}, a agência só vende passagens de ida e, para isso, usa um
+modelo simplificado de Máquina do Tempo que só viaja para o futuro.
+
+O painel da Máquina do Tempo tem três botões: o primeiro avança a máquina $A$
+anos, o segundo avança $B$ anos e o terceiro avança $C$ anos. A única exceção
+ao slogan é um grande botão vermelho de pânico, que leva a máquina de volta ao
+ano $0$, o ano de onde todos os passeios partem.
+
+O casco da Máquina do Tempo só aguenta até o ano $H$: se um salto terminasse
+depois do ano $H$, a máquina explodiria. Por isso, nenhum guia aperta um botão
+que levaria a máquina para além do ano $H$.
+
+Um passeio começa no ano $0$ e consiste em apertar os botões quantas vezes o
+guia quiser, em qualquer ordem. Um ano é visitado por um passeio se a
+máquina para nele em algum momento. O ano $0$ é visitado por todos os passeios.
+
+Para o folheto de propaganda, a PPCI Corp.\ quer saber: quantos anos distintos
+do intervalo $[0, H]$ podem ser visitados por algum passeio?
+%- endblock
+
+%- block input
+\vspace{-0.3cm}
+A primeira linha contém um inteiro $H$ ($\VAR{vars.H.min} \leq H \leq
+        \VAR{vars.H.max | sci}$), o último ano que o casco da máquina aguenta.\\
+A segunda linha contém três inteiros $A$, $B$ e $C$ ($\VAR{vars.X.min} \leq A,
+        B, C \leq \VAR{vars.X.max | sci}$), a quantidade de anos que cada botão
+avança.
+%- endblock
+
+%- block output
+\vspace{-0.3cm}
+Imprima uma linha com a quantidade de anos do intervalo $[0, H]$ que podem ser
+visitados por algum passeio.
+%- endblock
