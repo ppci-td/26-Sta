@@ -1,0 +1,17 @@
+%- block legend
+
+Primeiramente, faça as tentativas 0000, 1111, 2222, ..., 8888. Com elas, é
+possível determinar a quantidade de ocorrências de cada digito na senha. Note
+que a quantidade de ocorrências do dígito 9 é dada por 4 menos a quantidade
+total de ocorrências dos demais dígitos. Logo, não é necessário tentar 9999.
+Esta etapa faz 9 tentativas.
+
+Agora, sabemos quais dígitos e quantos de cada estão na senha, bastando
+descobrir a ordem em que aparecem.
+No pior caso (cada dígito ocorre uma única vez), há $4! = 24$ ordens possíveis.
+Teste todas elas até encontrar a senha.
+
+No pior caso, são feitas ao todo $9+24=33$ tentativas, exatamente o limite dado
+no problema.
+
+%- endblock

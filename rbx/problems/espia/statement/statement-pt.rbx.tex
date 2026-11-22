@@ -1,0 +1,44 @@
+%- block legend
+\textbf{Este é um problema interativo.}
+
+Você é uma espiã do servido secreto da Nlogônia, e recebeu uma missão: se
+infiltrar no prédio da \textit{PPCI Corp.} e roubar o protótipo da Máquina do
+Tempo que a empresa está construindo, que está guardado dentro da sala secreta
+do prédio.
+
+Você ficou muito próxima do CEO da empresa que, sem saber que você é uma espiã
+infiltrada, revelou para você onde fica a sala secreta. Ao chegar lá, entretanto, você
+se deparou com um problema: a porta da sala tem uma senha secreta $S$ de quatro
+dígitos ($S = S_1S_2S_3S_4$) de 0 a 9 cada, que você precisa descobrir para entrar.
+
+Você pode fazer \textbf{no máximo $\VAR{vars.Q.max}$ tentativas}. A cada
+tentativa, você digita uma senha $T$ de quatro dígitos
+($T = T_1T_2T_3T_4$). Se acertar, a porta
+se abre. Caso contrário, a porta mostra quantos acertos você fez, isto é, o
+número de posições $i$ tais que $T_i = S_i$.
+Como exemplo, se a senha secreta for $S=2026$ e você fez a tentativa $T=6036$,
+você teve dois acertos (pois $S_2=T_2$ e $S_4=T_4$).
+
+Descubra a senha secreta em no máximo $\VAR{vars.Q.max}$ tentativas, antes que o
+CEO desconfie de algo!
+
+%- endblock
+
+%- block interaction
+A interação começa já com sua primeira tentativa. Para cada tentativa, imprima uma linha com \texttt{?}, um espaço, e sua
+tentativa. Toda tentativa deve ser um número de quatro dígitos, mesmo quando começar com
+zero.
+Após cada tentativa, leia a resposta do juiz. A resposta será \texttt{*} se você
+acertou a senha, ou o número de acertos que você fez na tentativa.
+
+Se o juiz enviar \texttt{*}, a interação será encerrada. Encerre também seu
+programa. Sua solução será aceita.
+
+Se você fizer mais do que $\VAR{vars.Q.max}$ tentativas, ou fizer uma tentativa
+inválida, a interação será interrompida e sua solução receberá o veredito
+\textit{Wrong Answer}.
+
+{\footnotesize Certifique-se de fazer \textit{flush} na saída após cada linha impressa. Você
+pode usar: \texttt{fflush(stdout)} em C/C++; \texttt{cout.flush()} em C++;
+\texttt{System.out.flush()} em Java; e \texttt{stdout.flush()} em Python.}
+%- endblock
