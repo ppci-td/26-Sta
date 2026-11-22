@@ -4,3 +4,11 @@ tests/gen 100
 tests/gen 1000
 tests/gen 1548
 tests/gen 2000
+tests/gen-vibecode 28475 --type=0
+tests/gen-vibecode 123562 --type=1
+tests/gen-vibecode 2632 --type=2
+tests/gen-vibecode 45672 --type=3
+tests/gen-vibecode 123412 --type=4
+tests/gen-vibecode 546762345 --type=5
+tests/gen-vibecode 5467623452354 --type=5
+tests/gen-vibecode 983457 --type=5

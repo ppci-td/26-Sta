@@ -10,6 +10,8 @@ validator: {path: validator.cpp}
 testcases:
 - name: samples
   testcaseGlob: statement/samples/*.in     # Pattern for the sample inputs.
+- name: handmade
+  testcaseGlob: tests/handmade/*.in     # Pattern for the handmade inputs.
 - name: testplan
   generatorScript:
     path: tests/testplan.txt     # Static generator script (testplan).
