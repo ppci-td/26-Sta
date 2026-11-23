@@ -35,6 +35,8 @@ vars:
 problems:
 - short_name: A
   path: problems/arquipelagos
+- short_name: B
+  path: problems/bem_barato
 - short_name: E
   path: problems/espia
 - short_name: F
@@ -43,5 +45,7 @@ problems:
   path: problems/historias_alternativas
 - short_name: I
   path: problems/instabilidade_temporal
+- short_name: J
+  path: problems/jornada_temporal
 - short_name: K
   path: problems/kurt

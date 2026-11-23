@@ -1,0 +1,34 @@
+# Each line calls a generator to produce tests; uncomment to use.
+# Uso do gerador: veja o comentário no topo de tests/gen.cpp.
+
+# Pequenos
+tests/gen --n=2 --type=rand --ymin=1900 --ymax=2100 p1
+tests/gen --n=5 --type=rand --ymin=1 --ymax=10000 p2
+tests/gen --n=10 --type=rand --ymin=2000 --ymax=2050 p3
+tests/gen --n=1000 --type=rand p4
+
+# Aleatórios grandes: a resposta fica perto de 1.7 * 10^9 e ainda cabe em int
+tests/gen --n=500000 --type=rand r1
+tests/gen --n=500000 --type=rand r2
+tests/gen --n=500000 --type=rand --ymin=2013 --ymax=2033 r3
+tests/gen --n=123456 --type=rand r4
+
+# Só para o futuro ou só para o passado
+tests/gen --n=500000 --type=crescente --ymin=2023 --ymax=10000 c1
+tests/gen --n=500000 --type=decrescente --ymin=1 --ymax=2023 c2
+tests/gen --n=1000 --type=crescente c3
+tests/gen --n=1000 --type=decrescente c4
+
+# Idas e voltas longas: a resposta não cabe em int (pega wa-int)
+tests/gen --n=300000 --type=zigzag --ymin=1 --ymax=10000 z1
+tests/gen --n=400000 --type=alterna a1
+
+# Idas e voltas longas: a resposta passa de 2^32 (pega também wa-unsigned)
+tests/gen --n=500000 --type=zigzag --ymin=1 --ymax=10000 z2
+tests/gen --n=499999 --type=zigzag --ymin=10000 --ymax=1 z3
+tests/gen --n=500000 --type=alterna a2
+tests/gen --n=500000 --type=alterna a3
+
+# Idas e voltas curtas e sempre em 2023
+tests/gen --n=1000 --type=zigzag --ymin=2000 --ymax=2052 z4
+tests/gen --n=500000 --type=igual i1

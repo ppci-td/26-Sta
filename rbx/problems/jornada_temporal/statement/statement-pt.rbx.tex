@@ -1,0 +1,30 @@
+%- block legend
+\vspace{-0.3cm}
+No filme Vingadores: Ultimato, em 2023, os heróis bolaram um plano
+ousado: viajar pelo Reino Quântico até o passado para recuperar as Joias do
+Infinito.
+
+Partindo do ano 2023, a equipe visitou, nesta ordem, os anos
+$Y_1, Y_2, \ldots, Y_N$, sempre saltando diretamente de um ano para o próximo.
+Um salto de um ano para outro percorre a diferença entre os dois anos, não
+importando se a viagem é para o passado ou para o futuro. Por exemplo, tanto o
+salto de 2023 para 2012 quanto o salto de 2012 para 2023 percorrem 11 anos.
+
+Henrique é fanático pelo universo Marvel e, após um sonho com os Vingadores,
+acordou se perguntando: quantos anos será que os Vingadores percorreram ao
+todo? Ajude Henrique a sanar essa terrível dúvida!
+%- endblock
+
+%- block input
+\vspace{-0.3cm}
+A primeira linha contém $N$ ($\VAR{vars.N.min} \leq N \leq \VAR{vars.N.max | sci}$),
+o número de anos visitados.\\
+A segunda linha contém $N$ inteiros $Y_1, Y_2, \ldots, Y_N$
+($\VAR{vars.Y.min} \leq Y_i \leq \VAR{vars.Y.max | sci}$), os anos visitados, na
+ordem da jornada.
+%- endblock
+
+%- block output
+\vspace{-0.3cm}
+Imprima uma linha com o total de anos percorridos pela equipe.
+%- endblock
