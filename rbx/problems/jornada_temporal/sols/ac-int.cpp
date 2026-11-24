@@ -1,5 +1,3 @@
-// Errada: soma a resposta em int. Passa nos testes aleatorios (resposta perto de
-// 1.7 * 10^9), mas estoura nas idas e voltas entre os extremos.
 #include <bits/stdc++.h>
 
 using namespace std;
@@ -9,7 +7,7 @@ int main() {
     int n;
     cin >> n;
 
-    int atual = 2023, ans = 0; // BUG
+    int atual = 2023, ans = 0;
     for (int i = 0; i < n; i++) {
         int y;
         cin >> y;

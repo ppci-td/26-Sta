@@ -3,9 +3,8 @@ Basta simular a jornada. Guarde o ano atual, que começa em 2023, e, para cada
 ano visitado $Y_i$, some à resposta a distância $|Y_i - \text{atual}|$ e
 atualize o ano atual para $Y_i$.
 
-Note que cada salto percorre menos de $10^4$ anos, mas podem ser até
-$5 \cdot 10^5$ saltos: a resposta pode chegar a quase $5 \cdot 10^9$, que não
-cabe em um inteiro de 32 bits.
+Cada salto percorre menos de $10^4$ anos e há no máximo $10^5$ saltos, então a
+resposta é menor que $10^9$ e cabe em um inteiro de 32 bits.
 
 Complexidade total: $O(N)$.
 %- endblock

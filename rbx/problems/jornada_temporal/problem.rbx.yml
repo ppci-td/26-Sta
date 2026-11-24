@@ -47,7 +47,7 @@ vars:
   # Constraints of the problem.
   N:   # quantidade de anos visitados
     min: 1
-    max: 500000
+    max: 100000
   Y:   # anos visitados
     min: 1
     max: 10000
