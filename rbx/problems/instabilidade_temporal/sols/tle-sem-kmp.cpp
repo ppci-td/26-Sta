@@ -23,7 +23,7 @@ int main() {
 
     ll ans = 0;
 
-    // Verifica todos os possiveis comprimentos de borda.
+    // Verifica todos os possíveis comprimentos de borda.
     for (int b = 1; b <= N; b++) {
         bool isBorder = true;
 

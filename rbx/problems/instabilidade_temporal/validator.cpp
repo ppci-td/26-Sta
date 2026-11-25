@@ -22,7 +22,7 @@ int main(int argc, char *argv[]) {
   ensuref(N >= MIN_N && N <= MAX_N, "Tamanho da string fora dos limites.");
   char maxChar = char('A' + K - 1);
   for (char c : S) {
-    ensuref(c <= maxChar, "Caractere '%c' invalido para K = %d", c, K);
+    ensuref(c >= 'A' && c <= maxChar, "Caractere '%c' invalido para K = %d", c, K);
   }
 
   inf.readEof();

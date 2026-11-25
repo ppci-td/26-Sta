@@ -1,4 +1,24 @@
 %- block legend
-We read the two integers $A$ and $B$ and output their sum $A + B$. The intended
-solution is a direct $O(1)$ computation.
+Inicialmente, todas as células do mapa estão cobertas por água. A cada evento, uma célula se torna terra permanentemente.
+
+Precisamos calcular a quantidade de ilhas após cada evento, considerando conexões nas quatro direções.
+
+Poderíamos recalcular todas as componentes conexas do mapa após cada alteração, utilizando DFS ou BFS. Entretanto, isso seria muito lento para mapas grandes.
+
+A observação principal é que as células de terra são apenas adicionadas, nunca removidas.
+
+Portanto, podemos utilizar uma estrutura Disjoint Set Union (DSU), que mantém componentes conexas e permite uni-las eficientemente.
+
+Inicialmente, temos zero ilhas.
+
+Quando uma nova célula de terra é adicionada:
+1. Ela começa como uma ilha independente, aumentando a resposta em 1.
+2. Para cada uma das quatro células vizinhas que já é terra, tentamos realizar uma união.
+3. Se as duas células pertenciam a componentes diferentes, a união reduz a quantidade de ilhas em 1.
+4. Se já pertenciam à mesma componente, não modificamos a resposta.
+A última condição é essencial, pois uma nova célula pode possuir várias vizinhas pertencentes à mesma ilha.
+
+Usamos DSU com compressão de caminhos e união por tamanho.
+
+\textbf{Complexidade:} \(O(NM+Q\alpha(NM))\) em tempo e \(O(NM)\) em memória.
 %- endblock

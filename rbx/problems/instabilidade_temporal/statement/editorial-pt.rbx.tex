@@ -1,8 +1,4 @@
 %- block legend
-
-\textbf{Tópicos:} probabilidade, bordas de strings e KMP.\\
-\textbf{Complexidade:} $O(N)$ em tempo e $O(N)$ em memória.
-
 Seja $S$ a string procurada, de tamanho $N$. A cada segundo, um dos $K$
 símbolos é emitido de forma independente, todos com probabilidade $1/K$.
 Queremos o número esperado de símbolos até a primeira ocorrência de $S$,
@@ -33,7 +29,7 @@ Logo, quando o processo termina, o dinheiro esperado total dos apostadores
 é igual ao número esperado de apostadores que entraram, isto é, ao
 tempo esperado de parada.
 
-Quando $S$ aparece pela primeira vez, um apostador iniciado $b$ posiççes
+Quando $S$ aparece pela primeira vez, um apostador iniciado $b$ posições
 antes do fim ainda tem dinheiro exatamente quando os $b$ caracteres que ele
 viu (um sufixo de $S$) são iguais aos primeiros $b$ caracteres de $S$.
 Portanto, isso ocorre exatamente para uma borda de comprimento $b$; nesse
@@ -57,6 +53,8 @@ calculadas módulo $10^9+7$.
 O cálculo de $\pi$ e das potências custa $O(N)$. A cadeia de bordas
 também tem no máximo $N$ elementos. Logo, o algoritmo inteiro usa
 $O(N)$ tempo e $O(N)$ memória.
+
+\textbf{Complexidade:} $O(N)$ em tempo e $O(N)$ em memória.
 
 Referência para o KMP:\ \url{https://cp-algorithms.com/string/prefix-function.html}.
 

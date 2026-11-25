@@ -82,7 +82,7 @@ int main(int argc, char *argv[]) {
         s = random_string(N, K);
 
         for(int i = 0; i < P; i++) {
-            s[N - P + 1] = s[i];
+            s[N - P + i] = s[i];
         }
     }
 

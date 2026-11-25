@@ -16,6 +16,12 @@ int main(int argc, char *argv[]) {
 
   string S = inf.readWord();
   ensuref(S.size() == N, "Tamnho de S diferente de N");
+
+  for(int i = 0; i < N; i++) {
+    char c = S[i];
+    ensuref(c >= 'A' && c <= 'Z', "S[i] deve ser uma letra maiúscula");
+  }
+
   inf.readEoln();
   inf.readEof();
 }
