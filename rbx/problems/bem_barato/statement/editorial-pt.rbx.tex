@@ -31,6 +31,40 @@ vértice $0$ ao vértice $r$, calculada com o algoritmo de Dijkstra; colunas
 inalcançáveis não contribuem para a resposta. O botão de $A$ anos não entra no
 grafo, pois não muda a coluna: ele aparece apenas na fórmula acima.
 
+No primeiro exemplo, como $7 \bmod 4 = 3$ e $9 \bmod 4 = 1$, as arestas de peso
+$7$ levam o vértice $r$ ao vértice $(r + 3) \bmod 4$ e as de peso $9$ ao vértice
+$(r + 1) \bmod 4$. Em destaque, os caminhos mínimos a partir do vértice $0$:
+
+\begin{center}
+\begin{tikzpicture}[
+    >=stealth,
+    vertice/.style={circle, draw, thick, minimum size=7mm, inner sep=0pt},
+    minimo/.style={->, very thick},
+    outra/.style={->, gray},
+    peso/.style={font=\small, inner sep=2pt},
+    dist/.style={font=\small},
+]
+  \node[vertice, label={[dist]above left:$d_0 = \mathbf{0}$}] (v0) at (0,3) {$0$};
+  \node[vertice, label={[dist]above right:$d_1 = \mathbf{9}$}] (v1) at (3,3) {$1$};
+  \node[vertice, label={[dist]below right:$d_2 = \mathbf{14}$}] (v2) at (3,0) {$2$};
+  \node[vertice, label={[dist]below left:$d_3 = \mathbf{7}$}] (v3) at (0,0) {$3$};
+
+  \draw[minimo] (v0) to[bend left=25] node[peso, auto] {$9$} (v1);
+  \draw[outra] (v1) to[bend left=25] node[peso, auto] {$9$} (v2);
+  \draw[outra] (v2) to[bend left=25] node[peso, auto] {$9$} (v3);
+  \draw[outra] (v3) to[bend left=25] node[peso, auto] {$9$} (v0);
+
+  \draw[minimo] (v0) to[bend left=25] node[peso, auto] {$7$} (v3);
+  \draw[minimo] (v3) to[bend left=25] node[peso, auto] {$7$} (v2);
+  \draw[outra] (v2) to[bend left=25] node[peso, auto] {$7$} (v1);
+  \draw[outra] (v1) to[bend left=25] node[peso, auto] {$7$} (v0);
+\end{tikzpicture}
+\end{center}
+
+As distâncias são exatamente os números em negrito da tabela. Por exemplo,
+$d_2 = 14$ vem do caminho $0 \to 3 \to 2$ ($7 + 7$), mais curto que
+$0 \to 1 \to 2$ ($9 + 9 = 18$).
+
 Veja sobre o algoritmo de Dijkstra em
 \url{https://cp-algorithms.com/graph/dijkstra.html}.
 
