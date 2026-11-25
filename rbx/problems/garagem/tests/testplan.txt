@@ -1,0 +1,39 @@
+# Each line calls a generator to produce tests; uncomment to use.
+# Uso do gerador: veja o comentário no topo de tests/gen.cpp.
+
+# Pequenos
+tests/gen --n=5 --type=rand --dmax=20 p1
+tests/gen --n=10 --type=rand --dmax=30 --lenmax=5 p2
+tests/gen --n=8 --type=encostados --dmax=50 p3
+tests/gen --n=6 --type=fronteira --dmax=15 p4
+tests/gen --n=7 --type=estrela --dmax=20 p5
+tests/gen --n=1000 --type=rand --dmax=1000 --lenmax=50 p6
+
+# Aleatórios grandes
+tests/gen --n=200000 --type=rand r1
+tests/gen --n=200000 --type=rand --lenmax=10 r2
+tests/gen --n=200000 --type=rand --lenmax=1000 r3
+tests/gen --n=200000 --type=rand --dmax=1000 r4
+tests/gen --n=150000 --type=rand --lenmax=100000 r5
+
+# Todo mundo junto: resposta N
+tests/gen --n=200000 --type=iguais i1
+tests/gen --n=200000 --type=iguais --dmax=1 i2
+tests/gen --n=200000 --type=aninhados a1
+tests/gen --n=200000 --type=fronteira f1
+tests/gen --n=199999 --type=fronteira f2
+
+# Ninguém junto: resposta 1
+tests/gen --n=200000 --type=disjuntos d1
+tests/gen --n=1 --type=rand d2
+
+# Reservas encostadas no dia da saída: resposta 2
+tests/gen --n=200000 --type=encostados e1
+tests/gen --n=2 --type=encostados e2
+
+# Uma reserva cruza todas as outras, mas a resposta é 2
+tests/gen --n=200000 --type=estrela s1
+
+# Reservas de um dia só
+tests/gen --n=200000 --type=pontos o1
+tests/gen --n=200000 --type=pontos --dmax=100 o2

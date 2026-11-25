@@ -1,0 +1,33 @@
+%- block legend
+\vspace{-0.3cm}
+A Garagem do Tempo é um estacionamento para máquinas do tempo. Ela existe ao
+longo de toda a história, e seus dias são numerados a partir de 1.
+
+O gerente da garagem recebeu $N$ reservas. A reserva $i$ diz que uma máquina vai
+chegar à garagem no dia $L_i$ e partir no dia $R_i$. Do dia $L_i$ até o dia
+$R_i$, inclusive, essa máquina ocupa uma vaga só para ela. Depois que a máquina
+parte, a vaga fica livre para outra reserva a partir do dia seguinte.
+
+Como são máquinas do tempo, uma mesma máquina pode ter duas reservas com dias em
+comum: ela volta no tempo e chega de novo à garagem enquanto ainda está
+estacionada lá. Isso não muda nada para o gerente, porque cada reserva ocupa a
+sua própria vaga.
+
+Qual é o menor número de vagas que a garagem precisa ter para atender todas as
+reservas?
+%- endblock
+
+%- block input
+\vspace{-0.3cm}
+A primeira linha contém $N$ ($\VAR{vars.N.min} \leq N \leq \VAR{vars.N.max | sci}$),
+o número de reservas.\\
+Cada uma das $N$ linhas seguintes contém dois inteiros $L_i$ e $R_i$
+($\VAR{vars.D.min} \leq L_i \leq R_i \leq \VAR{vars.D.max | sci}$), o dia de
+chegada e o dia de partida da máquina da reserva $i$. As reservas não estão em
+nenhuma ordem especial.
+%- endblock
+
+%- block output
+\vspace{-0.3cm}
+Imprima uma linha com o menor número de vagas que a garagem precisa ter.
+%- endblock

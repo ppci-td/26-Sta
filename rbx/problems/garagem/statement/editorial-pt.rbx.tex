@@ -1,0 +1,30 @@
+%- block legend
+Para cada dia $d$, seja $c_d$ o número de reservas que incluem o dia $d$. A
+resposta é o maior valor de $c_d$.
+
+Ela não pode ser menor: as $c_d$ máquinas presentes no dia $d$ precisam de vagas
+diferentes. E esse número de vagas basta: percorra as reservas em ordem de dia
+de início e coloque cada uma em qualquer vaga livre. Se faltasse vaga para a
+reserva $i$, todas as vagas estariam ocupadas no dia $L_i$ por reservas que
+incluem esse dia, e com a reserva $i$ teríamos $c_{L_i}$ maior que o número de
+vagas.
+
+Para calcular todos os $c_d$, use um vetor de diferenças $\Delta$: para cada
+reserva, some $1$ em $\Delta[L_i]$ e subtraia $1$ em $\Delta[R_i + 1]$. Então
+$c_d = \Delta[1] + \Delta[2] + \cdots + \Delta[d]$, e basta percorrer os dias
+guardando o maior prefixo.
+
+Cuidado com o dia da partida: a máquina ainda ocupa a vaga no dia $R_i$, então a
+subtração é em $R_i + 1$, e não em $R_i$. O segundo exemplo pega quem erra
+isso.
+
+Uma alternativa é ordenar os $2N$ eventos (chegada no dia $L_i$, vaga liberada
+no dia $R_i + 1$), processando as liberações antes das chegadas quando caem no
+mesmo dia.
+
+Já marcar dia a dia cada reserva, ou comparar cada reserva com todas as outras,
+faz até $N \cdot 10^6$ ou $N^2$ operações, o que é lento demais.
+
+Complexidade total: $O(N + D)$, onde $D = 10^6$, ou $O(N \log N)$ com os
+eventos ordenados.
+%- endblock
