@@ -1,17 +1,47 @@
 %- block legend
 
 Primeiramente, faça as tentativas 0000, 1111, 2222, ..., 8888. Com elas, é
-possível determinar a quantidade de ocorrências de cada digito na senha. Note
-que a quantidade de ocorrências do dígito 9 é dada por 4 menos a quantidade
+possível determinar quais dígitos estão na senha, assim como a quantidade de
+ocorrências de cada dígito na senha.
+Note que a quantidade de ocorrências do dígito 9 é dada por 4 menos a quantidade
 total de ocorrências dos demais dígitos. Logo, não é necessário tentar 9999.
 Esta etapa faz 9 tentativas.
 
 Agora, sabemos quais dígitos e quantos de cada estão na senha, bastando
-descobrir a ordem em que aparecem.
-No pior caso (cada dígito ocorre uma única vez), há $4! = 24$ ordens possíveis.
-Teste todas elas até encontrar a senha.
+descobrir as posições em que aparecem. Sejam $d_1$, $d_2$, $d_3$ e $d_4$ os
+dígitos, não necessariamente distintos, que aparecem na senha. Além disso, seja
+$d_X$ um dígito qualquer que \textit{não} aparece na senha.
 
-No pior caso, são feitas ao todo $9+24=33$ tentativas, exatamente o limite dado
-no problema.
+Para encontrar a posição de $d_1$, teste três das quatro tentativas
+$d_1d_Xd_Xd_X$, $d_Xd_1d_Xd_X$, $d_Xd_Xd_1d_X$ e $d_Xd_Xd_Xd_1$.
+Note que não precisamos
+testar uma dessas tentativas porque, dados os acertos de três delas, é possivel
+inferir os acertos da quarta.
+Esta etapa faz mais 3 tentativas.
+
+Para encontrar a posição de $d_2$, teste duas das quatro tentativas
+$d_2d_Xd_Xd_X$, $d_Xd_2d_Xd_X$, $d_Xd_Xd_2d_X$
+e $d_Xd_Xd_Xd_2$.
+A tentativa que não deve ser feita
+é aquela em que $d_2$ está na posição (já conhecida) de $d_1$, e que portanto já
+sabemos que tem 0 acertos. Além disso, sabendo dos acertos de três tentativas, é
+possível inferir os da quarta.
+Assim, descobrimos a posição de $d_2$ com mais 2
+tentativas, apenas.
+
+Para encontrar a posição de $d_3$, teste uma das quatro tentativas
+$d_3d_Xd_Xd_X$, $d_Xd_3d_Xd_X$, $d_Xd_Xd_3d_X$
+e $d_Xd_Xd_Xd_3$.
+As tentativas que não devem ser feitas
+são aquelas em que $d_3$ está nas posições (já conhecidas) de $d_1$ e de $d_2$, e que portanto já sabemos que tem 0 acertos. Além disso, sabendo dos acertos de três tentativas, é possível inferir os da quarta.
+Assim, descobrimos a posição de $d_3$ com mais 1 tentativa, apenas.
+
+Por fim, a posição de $d_4$ pode ser inferida como a única posição diferente das
+já conhecidas posições dos demais dígitos. Por isso, não é necessário fazer mais
+nenhuma tentativa para descobrir sua posição.
+
+Com todas as posições conhecidas, faça uma última tentativa com a senha correta.
+
+Ao todo, são feitas 9+3+2+1+1 = 16 tentativas.
 
 %- endblock

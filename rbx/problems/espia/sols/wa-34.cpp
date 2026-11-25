@@ -1,5 +1,3 @@
-// solução com 34 chutes. Inicialmente era minha solução e esse era o limite,
-// mas o gemini me mostrou uma com 33, que passou a ser o limite.
 #include <bits/stdc++.h>
 
 using namespace std;

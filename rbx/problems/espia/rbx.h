@@ -169,7 +169,7 @@ inline const std::string &getGroup() {
 
 std::optional<std::string> getStringVar(std::string name) {
   if (name == "author") {
-    return "Ricardo Oliveira";
+    return "Ricardo Oliveira e Jo\u00e3o Tanaka";
   }
   return std::nullopt;
 }
@@ -182,7 +182,7 @@ std::optional<int64_t> getIntVar(std::string name) {
     return static_cast<int64_t>(0);
   }
   if (name == "Q.max") {
-    return static_cast<int64_t>(33);
+    return static_cast<int64_t>(16);
   }
   return std::nullopt;
 }
