@@ -1,0 +1,43 @@
+%- block legend
+Um raio vai atingir a torre do relógio exatamente no instante $T$, e é a única
+chance de o DeLorean voltar no tempo. Para isso, ele precisa passar pela torre
+exatamente no instante $T$, nem antes nem depois, já a $88$ unidades por
+segundo.
+
+O DeLorean parte do repouso, a uma distância $D$ da torre. Ele acelera com
+aceleração constante de $a$ unidades/s$^2$ até atingir a velocidade de $88$
+unidades/s e, a partir daí, mantém a velocidade constante de $88$ unidades/s até
+chegar à torre.
+
+Dados $T$, $D$ e $a$, determine o instante em que o DeLorean deve partir. Se ele
+não consegue atingir a velocidade de $88$ unidades/s antes de chegar à torre,
+imprima \texttt{IMPOSSIVEL}. Atingir a velocidade de $88$ unidades/s exatamente no
+instante em que chega à torre é permitido.
+%- endblock
+
+%- block input
+A entrada consiste em uma única linha com três inteiros $T$, $D$ e $a$
+($1 \le T, D \le 10^9$; $1 \le a \le 10^4$): o instante em que o raio atinge a
+torre, a distância inicial até a torre (em unidades) e a aceleração (em
+unidades/s$^2$).
+%- endblock
+
+%- block output
+Se for possível, imprima o instante em que o DeLorean deve partir. Esse instante
+pode ser negativo. Sua resposta será aceita se o erro absoluto ou relativo for de
+no máximo $10^{-6}$.
+
+Caso contrário, imprima \texttt{IMPOSSIVEL}.
+%- endblock
+
+%- block explanation_0
+Neste exemplo o DeLorean leva $88/8 = 11$ segundos acelerando, percorrendo
+$484$ unidades. As $176$ unidades restantes são percorridas a $88$ unidades/s, em
+$2$ segundos. A viagem dura $13$ segundos, então ele deve partir no instante
+$100 - 13 = 87$.
+%- endblock
+
+%- block explanation_1
+Neste exemplo seriam necessárias $387{,}2$ unidades para atingir a
+velocidade de $88$ unidades/s, mas a torre está a apenas $100$ unidades.
+%- endblock

@@ -1,0 +1,26 @@
+%- block legend
+Partindo do repouso com aceleração $a$, o DeLorean atinge a velocidade $88$ após
+$88/a$ segundos, percorrendo
+\[
+\frac{88^2}{2a} = \frac{3872}{a}
+\]
+unidades. Se $D < 3872/a$, ou seja, se $a \cdot D < 3872$, ele chega à torre antes
+de atingir $88$, e a resposta é \texttt{IMPOSSIVEL}. Essa comparação é feita com
+inteiros, sem divisão.
+
+Caso contrário, resta percorrer $D - 3872/a$ unidades a $88$ unidades/s, e a
+duração total da viagem é
+\[
+\frac{88}{a} + \frac{D - 3872/a}{88} = \frac{44}{a} + \frac{D}{88}.
+\]
+O DeLorean precisa partir no instante
+\[
+T - \frac{44}{a} - \frac{D}{88}.
+\]
+No exemplo, $100 - 5{,}5 - 7{,}5 = 87$.
+
+Basta usar \texttt{long double} e imprimir com bastante precisão (9 casas decimais
+são suficientes).
+
+Complexidade: $O(1)$.
+%- endblock
