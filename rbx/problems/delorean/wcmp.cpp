@@ -15,9 +15,21 @@ int main(int argc, char *argv[]) {
         ans.readWordTo(j);
         ouf.readWordTo(p);
 
-        if (j != p)
-            quitf(_wa, "%d%s words differ - expected: '%s', found: '%s'", n, englishEnding(n).c_str(),
-                  compress(j).c_str(), compress(p).c_str());
+        if (j == "IMPOSSIVEL") {
+            if (j != p)
+               quitf(_wa, "%d%s words differ - expected: '%s', found: '%s'", n, englishEnding(n).c_str(), compress(j).c_str(), compress(p).c_str());
+        } else {
+            // comparador de float com eps=10^-6
+            double ja;
+            double pa;
+            sscanf(j.c_str(),"%lf", &ja);
+            sscanf(p.c_str(),"%lf", &pa);
+
+            double EPS = 1E-6;
+            if (fabs(ja - pa) > EPS + 1E-15)
+                quitf(_wa, "expected %.10f, found %.10f", ja, pa);
+            }
+
     }
 
     if (ans.seekEof() && ouf.seekEof()) {
