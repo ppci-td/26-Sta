@@ -12,13 +12,16 @@ Portanto, podemos utilizar uma estrutura Disjoint Set Union (DSU), que mantém c
 Inicialmente, temos zero ilhas.
 
 Quando uma nova célula de terra é adicionada:
-1. Ela começa como uma ilha independente, aumentando a resposta em 1.
-2. Para cada uma das quatro células vizinhas que já é terra, tentamos realizar uma união.
-3. Se as duas células pertenciam a componentes diferentes, a união reduz a quantidade de ilhas em 1.
-4. Se já pertenciam à mesma componente, não modificamos a resposta.
+\begin{enumerate}
+\item Ela começa como uma ilha independente, aumentando a resposta em 1.
+\item Para cada uma das quatro células vizinhas que já é terra, tentamos realizar uma união.
+\item Se as duas células pertenciam a componentes diferentes, a união reduz a quantidade de ilhas em 1.
+\item Se já pertenciam à mesma componente, não modificamos a resposta.
+\end{enumerate}
 A última condição é essencial, pois uma nova célula pode possuir várias vizinhas pertencentes à mesma ilha.
 
-Usamos DSU com compressão de caminhos e união por tamanho.
+Usamos DSU com compressão de caminhos e união por tamanho. Você pode ler sobre
+DSU em \url{https://cp-algorithms.com/data_structures/disjoint_set_union.html} .
 
 \textbf{Complexidade:} \(O(NM+Q\alpha(NM))\) em tempo e \(O(NM)\) em memória.
 %- endblock
