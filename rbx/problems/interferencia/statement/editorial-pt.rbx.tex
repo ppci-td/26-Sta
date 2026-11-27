@@ -1,0 +1,66 @@
+%- block legend
+Queremos contar quantos caminhos existem de \((0,0)\) até \((X,Y)\), utilizando apenas movimentos para a direita e para cima, sem passar pela posição proibida \((A,B)\).
+
+A ideia principal é contar todos os caminhos possíveis e subtrair aqueles que passam pela posição proibida.
+
+Qualquer caminho da origem até o destino possui exatamente \(X\) movimentos para a direita e \(Y\) movimentos para cima.
+
+Portanto, todo caminho possui \((X+Y)\) movimentos, e precisamos apenas escolher quais \((X)\) posições da sequência serão movimentos para a direita.
+
+Assim, o número total de caminhos é:
+
+\[
+T=\binom{X+Y}{X}
+\]
+
+Todo caminho que passa por \((A,B)\) pode ser dividido em duas partes:
+
+\begin{itemize}
+    \item Da origem \((0,0)\) até a anomalia \((A,B)\).
+    \item Da anomalia \((A,B)\) até o destino \((X,Y)\).
+\end{itemize}
+
+Pelo mesmo raciocínio anterior, a quantidade de caminhos na primeira parte é:
+
+\[
+P_1=\binom{A+B}{A}
+\]
+
+Na segunda parte, precisamos realizar \((X-A)\) movimentos para a direita e \((Y-B)\) para cima:
+
+\[
+P_2=\binom{X+Y-A-B}{X-A}
+\]
+
+Como cada caminho da primeira parte pode ser combinado com qualquer caminho da segunda, o número total de caminhos que passam pela posição proibida é:
+
+\[
+P=P_1\cdot P_2
+\]
+
+Subtraindo os caminhos proibidos do total, obtemos:
+
+\[
+\boxed{T-P=\binom{X+Y}{X}-\binom{A+B}{A}\binom{X+Y-A-B}{X-A}}
+\]
+
+Como a resposta pode ser muito grande, todos os cálculos são realizados módulo \(M=10^9+7\).
+
+Para calcular combinações eficientemente, utilizamos:
+
+\[
+\binom nk=\frac{n!}{k!(n-k)!}
+\]
+
+Pré-calculamos os fatoriais e seus inversos modulares. Assim, após o pré-processamento, cada combinação pode ser calculada em tempo constante.
+
+O pré-processamento dos fatoriais e inversos fatoriais exige \(O(X+Y+\log M)\) de tempo.
+
+Depois, precisamos calcular apenas três combinações, cada uma em \(O(1)\).
+
+Portanto:
+
+\textbf{Complexidade:} $O(X+Y+\log M)$ em tempo e $O(X+Y)$ em memória.
+
+A implementação utiliza pré-processamento de fatoriais e exponenciação modular para encontrar os inversos.
+%- endblock

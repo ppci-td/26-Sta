@@ -44,7 +44,7 @@ problems:
 - short_name: H
   path: problems/historias_alternativas
 - short_name: I
-  path: problems/instabilidade_temporal
+  path: problems/interferencia
 - short_name: J
   path: problems/jornada_temporal
 - short_name: K
