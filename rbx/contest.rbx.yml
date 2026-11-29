@@ -44,10 +44,15 @@ problems:
 - short_name: H
   path: problems/historias_alternativas
 - short_name: I
-  path: problems/instabilidade_temporal
+  path: problems/interferencia
 - short_name: J
   path: problems/jornada_temporal
 - short_name: K
   path: problems/kurt
+<<<<<<< HEAD
 - short_name: L
   path: problems/loki
+=======
+- short_name: M
+  path: problems/maquina
+>>>>>>> 80ac1365a0eb28435d466adc5007eb00a6a348cf

@@ -1,0 +1,37 @@
+%- block legend
+Durante uma viagem ao futuro, um cientista ficou preso em uma dimensão formada por uma grade de coordenadas inteiras. Para escapar, ele precisa alcançar um portal temporal, mas seu dispositivo de navegação apresenta algumas limitações.
+
+Inicialmente, o cientista está na posição \((0,0)\), enquanto o portal está localizado na posição \((X,Y)\).
+
+A cada movimento, ele pode avançar exatamente uma unidade em uma das seguintes direções:
+
+\begin{itemize}
+    \item \textbf{Direita:} de \((x,y)\) para \((x+1,y)\).
+    \item \textbf{Cima:} de \((x,y)\) para \((x,y+1)\).
+\end{itemize}
+
+Entretanto, uma anomalia temporal surgiu na posição \((A,B)\). Passar por essa posição causaria um paradoxo, então ela deve ser evitada.
+
+O cientista deseja descobrir quantos caminhos diferentes existem da posição inicial até o portal, sem passar pela anomalia temporal.
+
+Como esse número pode ser muito grande, imprima a resposta módulo \(10^9+7\).
+%- endblock
+
+%- block input
+A entrada contém uma única linha com quatro inteiros \(X,Y,A,B\), representando as coordenadas do portal e da anomalia temporal, respectivamente.
+
+As restrições são:
+
+\begin{itemize}
+    \item \(1\leq X,Y\)
+    \item \(X+Y\leq2\cdot10^6\)
+    \item \(0\leq A\leq X\)
+    \item \(0\leq B\leq Y\)
+\end{itemize}
+
+A posição da anomalia é diferente da posição inicial e da posição do portal.
+%- endblock
+
+%- block output
+Imprima um único inteiro representando a quantidade de caminhos diferentes até o portal que não passam pela anomalia temporal, módulo \(10^9+7\).
+%- endblock

@@ -169,7 +169,7 @@ inline const std::string &getGroup() {
 
 std::optional<std::string> getStringVar(std::string name) {
   if (name == "author") {
-    return "Eduardo Advente & Henrique Farias";
+    return "Eduardo Advente e Henrique Farias";
   }
   return std::nullopt;
 }

@@ -1,0 +1,37 @@
+# Pequenos
+gen 1 1 fixed 0 1 001
+gen 1 1 fixed 1 0 002
+gen 2 2 center 003
+gen 5 5 random 004
+gen 10 10 interior 005
+gen 20 20 random 006
+gen 30 30 center 007
+
+# Medios
+gen 100 100 center 101
+gen 1000 1000 interior 102
+gen 5000 5000 random 103
+gen 10000 10000 edge 104
+gen 10000 10000 start 105
+gen 10000 10000 end 106
+gen 5000 5000 random 107
+gen 5000 5000 random 108
+
+# Grandes
+gen 1000000 1000000 center 201
+gen 1000000 1000000 random 202
+gen 1000000 1000000 interior 203
+gen 1000000 1000000 edge 204
+gen 1000000 1000000 start 205
+gen 1000000 1000000 end 206
+gen 1000000 1000000 random 207
+gen 1000000 1000000 random 208
+gen 1000000 1000000 random 209
+gen 1000000 1000000 random 210
+
+# Dimensoes muito desequilibradas
+gen 1 1999999 random 301
+gen 1999999 1 center 302
+gen 10 1999990 edge 303
+gen 1999990 10 random 304
+gen 10 1999990 random 305
