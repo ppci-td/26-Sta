@@ -4,7 +4,7 @@ timeLimit: 1000 # ms
 memoryLimit: 256 # MiB
 languages: [pt]   # Statement languages. Add one with `rbx lang add <lang>`.
 titles:
-  en: Máquina Bugada
+  pt: Máquina Bugada
 checker: {path: wcmp.cpp}   # Download others from testlib with `rbx download checker`
 validator: {path: validator.cpp}
 testcases:
