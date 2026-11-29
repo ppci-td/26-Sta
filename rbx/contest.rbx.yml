@@ -49,3 +49,5 @@ problems:
   path: problems/jornada_temporal
 - short_name: K
   path: problems/kurt
+- short_name: L
+  path: problems/loki

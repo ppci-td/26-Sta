@@ -1,0 +1,27 @@
+%- block legend
+Construímos uma trie. Cada nó representa um prefixo e guarda: os filhos (um por
+letra), o pai, a letra da aresta que chega nele, a quantidade de filhos e uma marca
+indicando se alguma linha do tempo termina ali.
+
+\begin{itemize}
+    \item Adicionar $s$: descemos a partir da raiz criando os nós que
+    faltam e marcamos o último como fim de uma linha. Custo $O(|s|)$.
+    \item Imprimir $s$: descemos pela trie. Se algum filho não existir, a
+    ramificação não existe. Custo $O(|s|)$.
+    \item Podar $s$: se o nó $v$ de $s$ existe, desligamos $v$ do pai, o que
+    descarta de uma vez todo o galho. Depois subimos pelos ancestrais, removendo cada
+    um que ficou sem filhos e não termina nenhuma linha do tempo. Custo $O(|s|)$.
+\end{itemize}
+
+Mantendo a trie sempre ``podada'' dessa forma, todo nó alcançável a partir da raiz
+tem pelo menos uma linha do tempo abaixo dele. Por isso, imprimir só precisa checar se
+o caminho existe.
+
+A complexidade total é $O(\sum |s|)$, e a memória é $O(26 \cdot \sum |s|)$ com vetores
+de $26$ filhos (cerca de $10^6$ nós). Usar \texttt{map} nos filhos reduz a memória.
+
+Guardar apenas a lista de linhas e varrê-la a cada operação custaria
+$O(Q \cdot \sum |s|)$ e não passa no limite de tempo.
+
+Referência para a Trie: \url{https://www.geeksforgeeks.org/dsa/trie-insert-and-search/}
+%- endblock

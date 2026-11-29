@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://rsalesc.github.io/rbx-schemas/2.6/Preset.json
+
+name: default
+description: 'rbx''s default preset: ICPC-style problem/contest with testlib, jngen
+  and tgen.'
+uri: https://github.com/rsalesc/rbx
+min_version: 2.6.4
+env: env.rbx.yml
+problem: problem
+contest: contest
+tracking:
+  problem:
+  - path: .gitignore
+  contest:
+  - path: .gitignore
+  - path: statements/icpc.sty
+libraries:
+  problem:
+  - name: testlib
+    source: MikeMirzayanov/testlib
+    path: testlib.h
+    version: latest
+    dest: testlib.h
+    always_include: true
+  - name: jngen
+    source: ifsmirnov/jngen
+    path: jngen.h
+    version: latest
+    dest: jngen.h
+    always_include: true
+  - name: tgen
+    source: brunomaletta/tgen
+    path: single_include/tgen.h
+    version: latest
+    dest: tgen.h
+    always_include: true
+problemVariants:
+- id: interactive
+  path: problem-interactive
+  description: Communication task with a testlib interactor (guessing game)

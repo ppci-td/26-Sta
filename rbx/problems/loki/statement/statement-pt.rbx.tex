@@ -1,0 +1,81 @@
+%- block legend
+Loki, o deus da trapaça, vigia todas as linhas do tempo, que crescem como galhos na
+árvore Yggdrasil. Ele próprio está no centro dela, e por isso a raiz da árvore é
+representada pela letra maiúscula L.
+
+Cada linha do tempo é moldada por uma sequência de eventos, e cada momento é
+identificado por uma letra minúscula. Assim, uma linha do tempo é descrita por uma
+string de letras minúsculas. A mesma letra em posições diferentes representa
+momentos diferentes: o que importa é o caminho percorrido desde a raiz. Duas linhas
+que começam com os mesmos momentos compartilham o mesmo tronco e só se separam no
+primeiro momento em que diferem.
+
+Mas nem todos os galhos podem ficar. Quando um paradoxo nasce em um momento, ele
+contamina esse momento e todos os que vêm depois dele. Para impedir que o paradoxo
+corroa a Yggdrasil e traga o Ragnarök antes da hora, Loki precisa podar: ele corta
+o galho exatamente nesse momento, descartando o momento contaminado e tudo que vem
+depois dele, o que elimina todas as linhas do tempo que chegam até esse momento.
+Os momentos anteriores ao corte não são contaminados e permanecem, mas somente
+enquanto ainda sustentarem alguma linha do tempo. Um momento que deixa de sustentar
+qualquer linha do tempo seca e desaparece. Claro, Loki também gosta de criar novas
+linhas e de conferir quais galhos ainda existem.
+
+Uma ramificação é descrita por uma string não vazia $s$: o caminho que sai
+de L e passa pelos momentos de $s$, nessa ordem. Ela existe se $s$
+é prefixo de alguma linha do tempo da árvore (inclusive a própria linha).
+
+Inicialmente a árvore contém $N$ linhas do tempo. Em seguida, Loki realiza $Q$
+operações, de três tipos:
+\begin{itemize}
+    \item \texttt{1 s}: adiciona $s$ como uma nova linha do tempo da árvore. Se $s$ já
+    for uma linha do tempo da árvore, nada muda. Note que $s$ pode ser prefixo de uma
+    linha já existente: nesse caso nenhum momento novo é criado, mas $s$ passa a ser
+    uma linha do tempo própria, e continua existindo mesmo que as linhas maiores sejam
+    podadas.
+    \item \texttt{2 s}: imprime a ramificação $s$. Se ela existe, imprime \texttt{L}
+    seguido de $s$, sem espaços. Caso contrário, imprime \texttt{INEXISTENTE}.
+    \item \texttt{3 s}: poda a ramificação $s$, removendo da árvore \textbf{todas} as
+    linhas do tempo que começam com $s$. Uma linha do tempo que seja apenas prefixo de
+    $s$ (mais curta que $s$) não é removida. Se a ramificação não existe, nada acontece.
+    Ramificações que deixam de ser prefixo de qualquer linha do tempo deixam de existir.
+\end{itemize}
+
+Ajude Loki a manter a Yggdrasil sob controle.
+%- endblock
+
+%- block input
+A primeira linha contém dois inteiros $N$ e $Q$ ($1 \le N, Q \le 10^5$): o número de
+linhas do tempo iniciais e o número de operações.
+
+Cada uma das próximas $N$ linhas contém uma string $s_i$, uma linha do tempo inicial.
+Linhas iguais podem aparecer mais de uma vez.
+
+Cada uma das próximas $Q$ linhas contém um inteiro $t$ ($1 \le t \le 3$) e uma string
+$s$, descrevendo uma operação.
+
+Todas as strings são formadas por letras minúsculas e têm pelo menos um caractere. A
+soma dos comprimentos de todas as strings da entrada (as $N$ linhas iniciais e as $Q$
+operações) é no máximo $10^6$. Há pelo menos uma operação do tipo \texttt{2}.
+%- endblock
+
+%- block output
+Para cada operação do tipo \texttt{2}, na ordem em que aparecem na entrada, imprima
+uma linha com \texttt{L} seguido da string da operação, caso a ramificação exista, ou
+com \texttt{INEXISTENTE}, caso contrário.
+%- endblock
+
+%- block explanation_0
+Neste exemplo a árvore começa com as linhas \texttt{odin}, \texttt{odisseu} e
+\texttt{thor}. A ramificação \texttt{od} existe. A poda de \texttt{odi} remove
+\texttt{odin} e \texttt{odisseu}, e como \texttt{od} só existia por causa delas, essa
+ramificação deixa de existir como ilustrado na imagem a seguir:
+
+\includegraphics[scale=0.12]{image.png}
+
+%- endblock
+
+%- block explanation_1
+Neste exemplo, a árvore começa com \texttt{abc}, e depois recebe a linha
+\texttt{ab}. A poda de \texttt{abc} remove só \texttt{abc}: a ramificação \texttt{ab}
+continua existindo, pois ela própria é uma linha do tempo.
+%- endblock
