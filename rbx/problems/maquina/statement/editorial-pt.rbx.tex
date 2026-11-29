@@ -1,0 +1,15 @@
+%- block legend
+O problema consiste em inverter a ordem dos dígitos de $Y$ e adicionar zeros à direita até que se tenha quatro dígitos.
+
+Uma possível solução é tratar a entrada como uma \textit{string}, invertê-la e
+inserir o caractere \texttt{0} em seu final até que seu tamanho seja quatro.
+
+Outra solução, tratando a entrada como um número, é fazer sucessivas divisões
+por 10: a cada passo, o resto da divisão por 10 ($Y \% 10$) indica o último
+digito de $Y$, enquanto o quociente ($Y/10$) indica o restante do número. Para
+inserir um dígito $d$ ($d=Y \% 10$ ou $d=0$) no final de outro número $r$, faça
+$r = 10 \times r + d$.
+
+A complexidade é $O(D)$ com $D=4$ sendo o número de dígitos da resposta; logo, a complexidade é, de fato, $O(1)$.
+
+%- endblock
