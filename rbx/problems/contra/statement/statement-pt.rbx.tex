@@ -1,0 +1,59 @@
+%- block legend
+Em 2029, a Skynet domina o mundo, mas a Resistência descobriu uma falha no plano
+das máquinas: se uma sequência de âncoras temporais for ativada na ordem correta, a
+linha do tempo se reescreve e o Dia do Julgamento nunca acontece.
+
+Kyle Reese mapeou $N$ âncoras temporais, que são pontos distintos do plano
+cartesiano. Garante-se que não existem três âncoras sobre uma mesma reta. Para
+estabilizar a linha do tempo, Kyle usa um pulso temporal, uma reta que
+funciona como o ponteiro rotacionando:
+\begin{itemize}
+    \item O pulso é uma reta que passa por uma âncora especial, o pivô.
+    \item O pulso gira no sentido horário em torno do pivô. No primeiro instante em
+    que a reta toca em outra âncora, essa âncora passa a ser o novo pivô, e o pulso
+    passa a girar em torno dela, também no sentido horário.
+    \item O processo continua para sempre.
+\end{itemize}
+
+Um detalhe importante: toda âncora que já está sobre a reta quando o giro em torno
+de um pivô começa não conta como tocada no início. Ela só será tocada novamente
+depois que a reta completar meia volta. Isso vale, em particular, para o pivô
+anterior, que sempre está sobre a reta logo após uma troca de pivô.
+
+Para a linha do tempo não se desfazer, cada âncora precisa ser pivô ao menos uma vez. 
+Se uma âncora for esquecida, o Exterminador atravessa por ela.
+
+Resta decidir como o pulso começa: ele passa por duas âncoras $A$ e $B$, e $A$ é o
+primeiro pivô. Ajude Kyle a escolher $A$ e $B$.
+%- endblock
+
+%- block input
+A primeira linha contém um inteiro $N$ ($2 \le N \le 3000$), o número de âncoras.
+
+Cada uma das próximas $N$ linhas contém dois inteiros $x_i$ e $y_i$
+($-10^9 \le x_i, y_i \le 10^9$), as coordenadas da $i$-ésima âncora.
+
+Todas as âncoras são distintas e não existem três âncoras sobre uma mesma reta.
+%- endblock
+
+%- block output
+Imprima dois inteiros $A$ e $B$ ($1 \le A, B \le N$, $A \ne B$): os índices das
+âncoras pelas quais o pulso inicial passa, sendo $A$ o primeiro pivô.
+
+Sua resposta será aceita se, começando com essa configuração, toda âncora for pivô ao menos uma vez.
+Se houver mais de uma resposta, qualquer uma será aceita. É garantido que sempre 
+existe pelo menos uma configuração satisfeita.
+%- endblock
+
+%- block explanation_0
+Neste exemplo, as âncoras são $(0,0)$, $(4,0)$, $(2,3)$ e $(2,1)$. O pulso
+começa passando pelas âncoras $1$ e $4$ com o pivô sendo $1$, como ilustrado na imagem a seguir:
+
+\includegraphics[scale=0.15]{img.png}
+
+Girando no sentido horário em torno da âncora $1$, ele toca primeiro a âncora $2$, que vira o pivô. Em torno dela,
+toca a âncora $4$, e depois, em torno da âncora $4$, toca a âncora $3$. A sequência
+de pivôs é $1, 2, 4, 3, 1, 4, 2, 3, 4, 1, \ldots$ e se repete periodicamente, logo todas 
+âncoras foram pivôs ao menos uma vez.
+
+%- endblock

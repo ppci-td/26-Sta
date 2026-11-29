@@ -1,0 +1,6 @@
+# yaml-language-server: $schema=https://rsalesc.github.io/rbx-schemas/2.6/PresetLock.json
+
+name: default
+assets:
+- path: .gitignore
+  hash: f8035969930b1dcf73ff8e24242fefc63a6d7376

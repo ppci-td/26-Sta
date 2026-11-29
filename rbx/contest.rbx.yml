@@ -37,6 +37,8 @@ problems:
   path: problems/arquipelagos
 - short_name: B
   path: problems/bem_barato
+- short_name: C
+  path: problems/contra
 - short_name: D
   path: problems/delorean
 - short_name: E

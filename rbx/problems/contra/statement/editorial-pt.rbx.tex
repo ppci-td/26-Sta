@@ -1,0 +1,23 @@
+%- block legend
+A observação central é um invariante: quando o pivô muda, a
+quantidade de pontos de cada lado da reta (sem contar o pivô) não muda. Então, se o
+pulso começa \emph{equilibrado}, ele continua equilibrado para sempre.
+
+Uma reta que passa por $A$ e $B$ é equilibrada se divide os outros $N-2$ pontos em
+duas metades de tamanhos iguais (ou que diferem em $1$, se $N$ é ímpar). Para cada
+ponto $T$, existe uma única direção em que a reta por $T$ é equilibrada. Logo, durante
+uma volta do pulso, a reta precisa passar por $T$ quando estiver nessa direção, e
+todas as âncoras viram pivô, repetidamente.
+
+Resta achar um par $(A, B)$ equilibrado:
+\begin{enumerate}
+    \item Seja $A$ o ponto mais à esquerda (em caso de empate, o mais baixo). Todos
+    os outros pontos ficam à direita dele.
+    \item Ordene os outros $N-1$ pontos pelo ângulo em torno de $A$, usando produto
+    vetorial, sem ponto flutuante.
+    \item Seja $B$ o ponto do meio nessa ordem. A reta $AB$ deixa metade dos outros
+    pontos de cada lado.
+\end{enumerate}
+
+Complexidade: $O(N \log N)$.
+%- endblock
