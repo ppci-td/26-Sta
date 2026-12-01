@@ -13,8 +13,8 @@ indicando se alguma linha do tempo termina ali.
     um que ficou sem filhos e não termina nenhuma linha do tempo. Custo $O(|s|)$.
 \end{itemize}
 
-Mantendo a trie sempre ``podada'' dessa forma, todo nó alcançável a partir da raiz
-tem pelo menos uma linha do tempo abaixo dele. Por isso, imprimir só precisa checar se
+Ao manter a trie sempre ``podada'', todo nó alcançável a partir da raiz
+tem pelo menos uma linha do tempo abaixo dele. Por isso, a operação de imprimir só precisa checar se
 o caminho existe.
 
 A complexidade total é $O(\sum |s|)$, e a memória é $O(26 \cdot \sum |s|)$ com vetores
