@@ -6,7 +6,7 @@ name: "ix-ppci-std"
 # Add one with `rbx lang add <lang>` (the chrome below is shared across languages).
 languages: ["pt"]
 titles:
-  pt: "IX Maratona PPCI de Programação (Standard)"
+  pt: "IX Maratona PPCI de Programação - Standard"
 # Task sheet (built with `rbx contest st b`).
 statements:
 - name: "statement-{lang}"

@@ -1,40 +1,40 @@
-\section*{General Information}
+\section*{Informações Gerais}
 
-This task sheet consists of \pageref*{lastpage} pages (not counting the cover), numbered from 1 to \pageref*{lastpage}. Check if the sheet is complete.
+Esta folha de tarefas consiste em \pageref*{lastpage} páginas (sem contar a capa), numeradas de 1 a \pageref*{lastpage}. Verifique se a folha está completa.
 
-\subsection*{Input}
-
-\begin{itemize}
-  \item The input must be read from standard input.
-
-	\item All lines in the input, including the last one, end with a line break character (\texttt{\textbackslash n}).
-
-	\item When the input contains multiple space-separated values, there is exactly one whitespace character between two consecutive values on the same line.
-\end{itemize}
-
-\subsection*{Output}
+\subsection*{Entrada}
 
 \begin{itemize}
-	\item The output must be written to standard output.
+  \item A entrada deve ser lida da entrada padrão (\textit{standard input}).
 
-	\item The output must follow the format specified in the problem statement. The output must not contain any extra data.
+  \item Todas as linhas da entrada, incluindo a última, devem terminar com um caractere de quebra de linha (\texttt{\textbackslash n}).
 
-	\item All lines in the output, including the last one, must end with a line break character (\texttt{\textbackslash n}).
-
-	\item When a line in the output displays multiple space-separated values, there must be exactly one whitespace character between two consecutive values.
-
-	\item When an output value is a real number, use at least the number of decimal places corresponding to the precision required in the problem statement.
+  \item Quando a entrada contiver múltiplos valores separados por espaços, deve haver exatamente um caractere de espaço em branco entre dois valores consecutivos na mesma linha.
 \end{itemize}
 
-% \subsection*{Interactive Problems}
+\subsection*{Saída}
 
-% The contest may contain interactive problems. In this type of problem, the input data provided to your program may not be predetermined but is instead specifically constructed for your solution. The judge writes a special program (the interactor), whose output is transferred to your solution's input, and your program's output is sent to the interactor's input. In other words, your solution and the interactor exchange data and may decide what to print based on the communication history.
+\begin{itemize}
+  \item A saída deve ser escrita na saída padrão (\textit{standard output}).
 
-% When writing a solution for an interactive problem, it is important to remember that if you print any data, it may first be stored in an internal \textit{buffer} and not immediately transferred to the interactor. To avoid this situation, you must use a special \textit{flush} operation every time you print data. These flush operations are available in the standard libraries of almost all programming languages:
+  \item A saída deve seguir o formato especificado no enunciado do problema. A saída não deve conter nenhum dado extra.
 
-% \begin{itemize}
-% 	\item \texttt{fflush(stdout)} in \texttt{C}.
-% 	\item \texttt{cout.flush()} in \texttt{C++}.
-% 	\item \texttt{sys.stdout.flush()} in \texttt{Python}.
-% 	\item \texttt{System.out.flush()} in \texttt{Java}.
-% \end{itemize}
+  \item Todas as linhas da saída, incluindo a última, devem terminar com um caractere de quebra de linha (\texttt{\textbackslash n}).
+
+  \item Quando uma linha da saída apresentar múltiplos valores separados por espaços, deve haver exatamente um caractere de espaço em branco entre dois valores consecutivos.
+
+  \item Quando um valor da saída for um número real, utilize pelo menos a quantidade de casas decimais correspondente à precisão exigida no enunciado do problema.
+\end{itemize}
+
+\subsection*{Problemas Interativos}
+
+A competição pode conter problemas interativos. Nesse tipo de problema, os dados de entrada fornecidos ao seu programa podem não ser predeterminados, mas sim construídos especificamente para a sua solução. O juiz utiliza um programa especial (o interator), cuja saída é transferida para a entrada da sua solução, enquanto a saída do seu programa é enviada para a entrada do interator. Em outras palavras, sua solução e o interator trocam dados e podem decidir o que imprimir com base no histórico da comunicação.
+
+Ao escrever uma solução para um problema interativo, é importante lembrar que, quando você imprime algum dado, ele pode primeiro ser armazenado em um \textit{buffer} interno, em vez de ser transferido imediatamente para o interator. Para evitar essa situação, você deve utilizar uma operação especial de \textit{flush} sempre que imprimir algum dado. Essas operações estão disponíveis nas bibliotecas padrão de praticamente todas as linguagens de programação:
+
+\begin{itemize}
+   \item \texttt{fflush(stdout)} em \texttt{C}.
+   \item \texttt{cout.flush()} em \texttt{C++}.
+   \item \texttt{sys.stdout.flush()} em \texttt{Python}.
+   \item \texttt{System.out.flush()} em \texttt{Java}.
+\end{itemize}
