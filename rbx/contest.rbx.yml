@@ -22,7 +22,7 @@ tutorials:
   standaloneProblemTemplate: "statements/editorial-standalone.rbx.tex"
   contestProblemTemplate: "statements/editorial-fragment.rbx.tex"
   params:
-    watermark: true
+    watermark: false
 documents:
   # Information sheet: a per-problem limits table.
 - name: "info-{lang}"

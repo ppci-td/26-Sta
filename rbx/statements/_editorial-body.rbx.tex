@@ -5,6 +5,9 @@
 	[\VAR{problem.short_name}]
 %- endif
 {\VAR{problem.title | escape}}{
+    \begin{flushleft}
+    \textit{{\strAuthor}: \VAR{problem.vars.author}}
+    \end{flushleft}
 	\subsection*{\strSolution}
 	%- if problem.blocks.legend is defined
 		\VAR{problem.blocks.legend}
